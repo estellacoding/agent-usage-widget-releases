@@ -21,7 +21,6 @@ body:
       options:
         - "Claude Code"
         - "Codex"
-        - "Gemini desktop / Gemini 桌面版"
         - "Google Antigravity (App, IDE or CLI)"
         - "Multiple services / 多項服務"
     validations:
