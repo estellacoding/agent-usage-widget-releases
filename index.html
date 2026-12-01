@@ -425,8 +425,8 @@
           <span lang="en">See remaining quota and reset times for Codex, Claude and Antigravity on your Mac desktop.</span>
         </p>
         <div class="actions">
-          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.3.6/AgentUsageWidget-0.3.6-arm64.dmg">
-            <span lang="zh-Hant">免費下載 macOS 版</span><span lang="en">Download 0.3.6 for macOS</span>
+          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.3.7/AgentUsageWidget-0.3.7-arm64.dmg">
+            <span lang="zh-Hant">免費下載 macOS 版</span><span lang="en">Download 0.3.7 for macOS</span>
           </a>
         </div>
         <div class="hero-meta" aria-label="System requirements">
@@ -479,7 +479,7 @@
               <li><span lang="zh-Hant">百分比和進度條都代表「還能用多少」，不會混用已使用與剩餘額度。</span><span lang="en">The number and the track always mean remaining — never a mix of used and remaining.</span></li>
               <li><span lang="zh-Hant">清楚標示資料是剛更新、來自快取、已過期，或暫時無法取得。</span><span lang="en">Each service is labelled live, cached, stale, or unavailable.</span></li>
               <li><span lang="zh-Hant">每 60 秒自動更新，也能隨時手動重新整理。</span><span lang="en">It refreshes every 60 seconds, and you can refresh by hand at any time.</span></li>
-              <li><span lang="zh-Hant">方案若沒有 5 小時上限，直接顯示「此方案無此限制」，不會誤報為錯誤。</span><span lang="en">Plans with no 5-hour limit read “No limit” instead of looking like a failure.</span></li>
+              <li><span lang="zh-Hant">Claude 或 Codex 方案僅有每週額度時，圓環顯示每週剩餘量。</span><span lang="en">For weekly-only Claude or Codex plans, the ring shows the weekly balance.</span></li>
             </ul>
           </div>
           <div class="feature-art">
@@ -494,9 +494,9 @@
             <h3><span lang="zh-Hant">每個額度週期，分開看清楚。</span><span lang="en">One click, every window spelled out.</span></h3>
             <p><span lang="zh-Hant">點任一張卡可開啟額度頁，查看各服務回報的週期、模型群組與重置時間。</span><span lang="en">Click a card to open Quota and see each service’s windows, model groups and reset times.</span></p>
             <ul class="bullets">
-              <li><span lang="zh-Hant">Antigravity 依模型群組列出 5 小時與每週剩餘額度。</span><span lang="en">Antigravity shows the five-hour and weekly balance for each model group.</span></li>
+              <li><span lang="zh-Hant">Antigravity 各模型群組先列出 5 小時額度，再列出每週額度。</span><span lang="en">Each Antigravity model group lists its five-hour balance above its weekly balance.</span></li>
               <li><span lang="zh-Hant">每個百分比都會標示對應週期與重置時間。</span><span lang="en">Every number names the window it belongs to.</span></li>
-              <li><span lang="zh-Hant">Claude 或 Codex 方案沒有 5 小時上限時，桌面卡片會改顯示每週剩餘額度。</span><span lang="en">Claude and Codex cards show the weekly balance on plans with only a weekly limit.</span></li>
+              <li><span lang="zh-Hant">若方案沒有 5 小時上限，明細以一行標示「此方案無此限制」。</span><span lang="en">On a weekly-only plan, the five-hour row reads “No limit on this plan” on a single line.</span></li>
             </ul>
           </div>
           <div class="feature-art">
@@ -580,11 +580,11 @@ Source: widget cache · updated 30 seconds ago</pre>
       <div class="section-head">
         <p class="eyebrow"><span lang="zh-Hant">下載</span><span lang="en">Download</span></p>
         <h2><span lang="zh-Hant">選一種安裝方式，幾分鐘就能開始。</span><span lang="en">Drag it in, or set it all up at once.</span></h2>
-        <p class="section-lede reading"><span lang="zh-Hant">兩種安裝檔都適用 Apple Silicon，並已內建執行所需元件；不用先安裝 Node 或 Xcode。</span><span lang="en">Both 0.3.6 arm64 installers carry the reviewed Node runtime. Your Mac needs neither Node nor Xcode first.</span></p>
+        <p class="section-lede reading"><span lang="zh-Hant">兩種安裝檔都適用 Apple Silicon，並已內建執行所需元件；不用先安裝 Node 或 Xcode。</span><span lang="en">Both 0.3.7 arm64 installers carry the reviewed Node runtime. Your Mac needs neither Node nor Xcode first.</span></p>
       </div>
       <div class="install-grid">
-        <article class="installer installer--primary"><div class="stack stack--tight"><span class="installer-meta">DMG · 0.3.6 · ARM64</span><h3><span lang="zh-Hant">手動安裝（建議）</span><span lang="en">Drag to Applications</span></h3><p><span lang="zh-Hant">把 App 拖到「應用程式」，首次開啟後再依需要啟用開機啟動和 Agent Skill。</span><span lang="en">You decide when to enable launch at login and when to install the Agent Skill.</span></p></div><a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.3.6/AgentUsageWidget-0.3.6-arm64.dmg"><span lang="zh-Hant">下載 DMG</span><span lang="en">Download .dmg</span></a></article>
-        <article class="installer"><div class="stack stack--tight"><span class="installer-meta">PKG · 0.3.6 · ARM64</span><h3><span lang="zh-Hant">自動完成設定</span><span lang="en">Set everything up</span></h3><p><span lang="zh-Hant">一次安裝 App、設為登入時啟動，並加入 Agent Skill。之後仍可完整移除。</span><span lang="en">Installs the app, sets up launch at login, and adds the Agent Skill. Still fully removable afterwards.</span></p></div><a class="button" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.3.6/AgentUsageWidget-0.3.6-arm64.pkg"><span lang="zh-Hant">下載 PKG 安裝包</span><span lang="en">Download .pkg</span></a></article>
+        <article class="installer installer--primary"><div class="stack stack--tight"><span class="installer-meta">DMG · 0.3.7 · ARM64</span><h3><span lang="zh-Hant">手動安裝（建議）</span><span lang="en">Drag to Applications</span></h3><p><span lang="zh-Hant">把 App 拖到「應用程式」，首次開啟後再依需要啟用開機啟動和 Agent Skill。</span><span lang="en">You decide when to enable launch at login and when to install the Agent Skill.</span></p></div><a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.3.7/AgentUsageWidget-0.3.7-arm64.dmg"><span lang="zh-Hant">下載 DMG</span><span lang="en">Download .dmg</span></a></article>
+        <article class="installer"><div class="stack stack--tight"><span class="installer-meta">PKG · 0.3.7 · ARM64</span><h3><span lang="zh-Hant">自動完成設定</span><span lang="en">Set everything up</span></h3><p><span lang="zh-Hant">一次安裝 App、設為登入時啟動，並加入 Agent Skill。之後仍可完整移除。</span><span lang="en">Installs the app, sets up launch at login, and adds the Agent Skill. Still fully removable afterwards.</span></p></div><a class="button" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.3.7/AgentUsageWidget-0.3.7-arm64.pkg"><span lang="zh-Hant">下載 PKG 安裝包</span><span lang="en">Download .pkg</span></a></article>
       </div>
       <aside class="gatekeeper">
         <h3><span lang="zh-Hant">已通過 macOS 安全驗證</span><span lang="en">It passes Gatekeeper on first launch</span></h3>
@@ -611,7 +611,7 @@ Source: widget cache · updated 30 seconds ago</pre>
 
 <footer>
   <div class="wrap footer-grid">
-    <div class="stack stack--tight"><strong>Agent Usage Widget 0.3.6</strong><p class="footer-copy"><span lang="zh-Hant">支援 macOS 13 以上與 Apple Silicon，使用 Developer ID 簽章並通過 Apple 公證。本工具由獨立開發者製作，與 Anthropic、OpenAI、Google 或 GitHub 無關；額度數字僅供參考。</span><span lang="en">macOS 13+ · Apple Silicon · Developer ID signed and Apple notarized. Independently developed and unaffiliated with Anthropic, OpenAI, Google or GitHub. Quota values are informational.</span></p></div>
+    <div class="stack stack--tight"><strong>Agent Usage Widget 0.3.7</strong><p class="footer-copy"><span lang="zh-Hant">支援 macOS 13 以上與 Apple Silicon，使用 Developer ID 簽章並通過 Apple 公證。本工具由獨立開發者製作，與 Anthropic、OpenAI、Google 或 GitHub 無關；額度數字僅供參考。</span><span lang="en">macOS 13+ · Apple Silicon · Developer ID signed and Apple notarized. Independently developed and unaffiliated with Anthropic, OpenAI, Google or GitHub. Quota values are informational.</span></p></div>
     <div class="footer-links"><a href="#features"><span lang="zh-Hant">功能</span><span lang="en">Features</span></a><a href="#privacy"><span lang="zh-Hant">隱私</span><span lang="en">Privacy</span></a><a href="#install"><span lang="zh-Hant">下載</span><span lang="en">Download</span></a><a href="https://github.com/estellacoding/agent-usage-widget-releases/releases"><span lang="zh-Hant">版本紀錄</span><span lang="en">Releases</span></a></div>
   </div>
 </footer>
