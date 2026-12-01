@@ -21,7 +21,9 @@ body:
       options:
         - "Claude Code"
         - "Codex"
-        - "Claude Code and Codex / 兩者都使用"
+        - "Gemini desktop / Gemini 桌面版"
+        - "Google Antigravity (App, IDE or CLI)"
+        - "Multiple services / 多項服務"
     validations:
       required: true
 

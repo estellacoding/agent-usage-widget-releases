@@ -2,18 +2,18 @@
 <html lang="zh-Hant" data-lang="zh" data-theme="light">
 <head>
 <meta charset="utf-8">
-<title>Agent Usage Widget — Claude、Codex 本機額度一眼就知道</title>
+<title>Agent Usage Widget — 在 Mac 查看四種 AI 服務的剩餘額度</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="在 macOS 桌面查看 Claude 與 Codex 的剩餘額度、重置倒數和更新狀態。免費、原生、不需另外註冊。">
+<meta name="description" content="在 macOS 桌面查看 Claude、Codex、Gemini 與 Antigravity 的剩餘額度、重置倒數和更新狀態。免費、原生、不需另外註冊。">
 <meta property="og:title" content="Agent Usage Widget">
-<meta property="og:description" content="在 macOS 桌面查看 Claude 與 Codex 的剩餘額度、重置倒數和資料狀態。">
+<meta property="og:description" content="在 macOS 桌面查看 Claude、Codex、Gemini 與 Antigravity 的剩餘額度、重置倒數和資料狀態。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Agent Usage Widget">
-<meta name="twitter:description" content="Claude、Codex 還剩多少額度，Mac 桌面一眼就知道。">
+<meta name="twitter:description" content="在 Mac 查看 Claude、Codex、Gemini 與 Antigravity 的帳號額度。">
 <meta name="twitter:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
@@ -417,16 +417,16 @@
       <div class="hero-copy">
         <p class="eyebrow"><span lang="zh-Hant">macOS 桌面小工具 · 免費 · Apple Silicon</span><span lang="en">macOS native · free · Apple Silicon</span></p>
         <h1>
-          <span lang="zh-Hant"><span>Claude、Codex</span> <span class="hero-question">本機額度還剩多少？</span><strong>一眼就知道。</strong></span>
+          <span lang="zh-Hant">AI 帳號額度<strong>還剩多少？</strong></span>
           <span lang="en">See the limit <strong>before it interrupts you.</strong></span>
         </h1>
         <p class="hero-lede">
-          <span lang="zh-Hant">剩餘百分比、重置倒數和資料狀態，常駐在 Mac 桌面上。</span>
-          <span lang="en">How much Claude and Codex quota is left, and when it resets — quietly, on your macOS desktop.</span>
+          <span lang="zh-Hant">在 Mac 桌面查看 Claude、Codex、Gemini 與 Antigravity 的剩餘百分比和重置時間。</span>
+          <span lang="en">See remaining quota and reset times for Claude, Codex, Gemini and Antigravity on your Mac desktop.</span>
         </p>
         <div class="actions">
-          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.2.6/AgentUsageWidget-0.2.6-arm64.dmg">
-            <span lang="zh-Hant">免費下載 macOS 版</span><span lang="en">Download 0.2.6 for macOS</span>
+          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.3.1/AgentUsageWidget-0.3.1-arm64.dmg">
+            <span lang="zh-Hant">免費下載 macOS 版</span><span lang="en">Download 0.3.1 for macOS</span>
           </a>
         </div>
         <div class="hero-meta" aria-label="System requirements">
@@ -438,8 +438,8 @@
 
       <figure class="hero-shot">
         <div class="shot-stage">
-          <img lang="zh-Hant" src="assets/quota-cards-zh.png" width="712" height="352" alt="Agent Usage Widget 的 Codex 與 Claude 剩餘額度卡片">
-          <img lang="en" src="assets/quota-cards-en.png" width="712" height="352" alt="Agent Usage Widget Codex and Claude remaining-quota cards">
+          <img lang="zh-Hant" src="assets/quota-cards-zh.png" width="712" height="712" alt="Agent Usage Widget 的 Codex、Claude、Gemini 和 Antigravity 四張剩餘額度卡">
+          <img lang="en" src="assets/quota-cards-en.png" width="712" height="712" alt="Agent Usage Widget Codex, Claude, Gemini and Antigravity quota cards">
         </div>
         <figcaption class="shot-caption">
           <span lang="zh-Hant">實際 App 畫面 · 圖中為範例資料</span>
@@ -452,8 +452,8 @@
   <aside class="trust-strip" aria-label="Product trust signals">
     <div class="wrap trust-grid">
       <div class="trust-item"><strong><span lang="zh-Hant">原生 macOS</span><span lang="en">Native macOS</span></strong><span>Swift · AppKit</span></div>
-      <div class="trust-item"><strong><span lang="zh-Hant">沒有第三方後台</span><span lang="en">Local-first</span></strong><span lang="zh-Hant">只連 Claude、OpenAI</span><span lang="en">No remote backend</span></div>
-      <div class="trust-item"><strong><span lang="zh-Hant">不用另外註冊</span><span lang="en">No new account</span></strong><span lang="zh-Hant">沿用 Claude、Codex 登入</span><span lang="en">Uses existing sign-ins</span></div>
+      <div class="trust-item"><strong><span lang="zh-Hant">沒有第三方後台</span><span lang="en">Local-first</span></strong><span lang="zh-Hant">額度快取保存在 Mac</span><span lang="en">No remote backend</span></div>
+      <div class="trust-item"><strong><span lang="zh-Hant">不用另外註冊</span><span lang="en">No new account</span></strong><span lang="zh-Hant">沿用各服務的登入帳號</span><span lang="en">Uses existing sign-ins</span></div>
       <div class="trust-item"><strong><span lang="zh-Hant">可完整移除</span><span lang="en">Fully removable</span></strong><span lang="zh-Hant">App、Skill 與快取</span><span lang="en">App, Skill, and cache</span></div>
     </div>
   </aside>
@@ -483,8 +483,8 @@
             </ul>
           </div>
           <div class="feature-art">
-            <img lang="zh-Hant" src="assets/quota-cards-zh.png" width="712" height="352" alt="繁中 Codex 與 Claude 剩餘額度卡片，使用固定範例資料">
-            <img lang="en" src="assets/quota-cards-en.png" width="712" height="352" alt="English Codex and Claude remaining-quota cards using fixed sample data">
+            <img lang="zh-Hant" src="assets/quota-cards-zh.png" width="712" height="712" alt="繁中 Codex、Claude、Gemini 和 Antigravity 四張剩餘額度卡，使用固定範例資料">
+            <img lang="en" src="assets/quota-cards-en.png" width="712" height="712" alt="English Codex, Claude, Gemini and Antigravity quota cards using fixed sample data">
           </div>
         </article>
 
@@ -492,16 +492,16 @@
           <div class="feature-copy">
             <p class="feature-index"><span lang="zh-Hant">02 / 額度明細</span><span lang="en">02 / QUOTA DETAILS</span></p>
             <h3><span lang="zh-Hant">每個額度週期，分開看清楚。</span><span lang="en">One click, every window spelled out.</span></h3>
-            <p><span lang="zh-Hant">點一下桌面卡片，就能在詳細視窗同時查看 Claude 和 Codex 的所有額度週期。</span><span lang="en">Click either card and the main window opens to Quota, with every window for both services in one place.</span></p>
+            <p><span lang="zh-Hant">點任一張卡可開啟額度頁，查看各服務回報的週期、模型群組與重置時間。</span><span lang="en">Click a card to open Quota and see each service’s windows, model groups and reset times.</span></p>
             <ul class="bullets">
-              <li><span lang="zh-Hant">包含 5 小時和每週額度；Claude 另顯示特定模型的每週額度。</span><span lang="en">The 5-hour window, the weekly window, and Claude’s model-scoped weekly limit.</span></li>
+              <li><span lang="zh-Hant">Gemini 桌面版顯示 5 小時和每週額度。Antigravity 依模型群組顯示。</span><span lang="en">Gemini desktop shows five-hour and weekly limits. Antigravity shows the windows for each model group.</span></li>
               <li><span lang="zh-Hant">每個百分比都會標示對應週期與重置時間。</span><span lang="en">Every number names the window it belongs to.</span></li>
-              <li><span lang="zh-Hant">Codex 方案沒有 5 小時上限時，桌面卡片會改顯示每週剩餘額度。</span><span lang="en">When Codex has no 5-hour limit, its main card shows the weekly window instead.</span></li>
+              <li><span lang="zh-Hant">Claude 或 Codex 方案沒有 5 小時上限時，桌面卡片會改顯示每週剩餘額度。</span><span lang="en">Claude and Codex cards show the weekly balance on plans with only a weekly limit.</span></li>
             </ul>
           </div>
           <div class="feature-art">
-            <img lang="zh-Hant" src="assets/quota-details-zh.png" width="700" height="624" alt="繁中 Claude 詳細額度，包含每週模型限定額度">
-            <img lang="en" src="assets/quota-details-en.png" width="700" height="624" alt="English Claude quota details including the model-scoped weekly limit">
+            <img lang="zh-Hant" src="assets/quota-details-zh.png" width="1440" height="1280" alt="繁中主視窗的 Gemini 與 Antigravity 額度、模型群組與重置時間">
+            <img lang="en" src="assets/quota-details-en.png" width="1440" height="1280" alt="Quota tab showing Gemini and Antigravity limits, model groups and reset times">
           </div>
         </article>
 
@@ -511,7 +511,7 @@
             <h3><span lang="zh-Hant">近 7 天，用量主要花在哪裡。</span><span lang="en">Where this week actually went.</span></h3>
             <p><span lang="zh-Hant">活動分析只讀取這台 Mac 上的 Claude Code 與 Codex CLI 紀錄，整理出最近 7 天最常使用的專案、模型和工具。</span><span lang="en">The activity tab reads your local Claude Code and Codex CLI records and shows which projects, models and tools the last seven days went to.</span></p>
             <ul class="bullets">
-              <li><span lang="zh-Hant">Claude 和 Codex 分開統計，不會把兩套額度混成同一個百分比。</span><span lang="en">Claude and Codex get their own card and their own denominator — two quota systems never share one percentage.</span></li>
+              <li><span lang="zh-Hant">活動分布依 Claude Code、Codex CLI 各自的本機紀錄計算。</span><span lang="en">Each distribution uses the records for that CLI on this Mac.</span></li>
               <li><span lang="zh-Hant">每一類只列前 3 名，其餘合併為「其他 N 個」，總和仍是 100%。</span><span lang="en">Only the top three are listed; the rest roll into “N others”, so the shares still add up.</span></li>
               <li><span lang="zh-Hant">本機紀錄沒有的資訊會明確顯示「無資料」，不猜測，也不補成 0%。</span><span lang="en">Codex records carry no lane or tool data, so those read as no data instead of a fabricated 0%.</span></li>
               <li><span lang="zh-Hant">這些比例只用來看活動分布；實際剩餘額度仍以服務回傳的數字為準。</span><span lang="en">A fixed notice says it plainly: these shares are not quota. Remaining quota is the official number.</span></li>
@@ -526,7 +526,7 @@
         <article class="feature feature--flip">
           <div class="feature-copy">
             <p class="feature-index"><span lang="zh-Hant">04 / Agent Skill</span><span lang="en">04 / AGENT SKILL</span></p>
-            <h3><span lang="zh-Hant">在 Claude Code 或 Codex 裡直接問。</span><span lang="en">Just ask inside Claude Code.</span></h3>
+            <h3><span lang="zh-Hant">在 Claude Code 或 Codex 裡直接問。</span><span lang="en">Ask in Claude Code or Codex.</span></h3>
             <p><span lang="zh-Hant">到 App 設定按一下，就能把隨附的 Agent Skill 安裝到 Claude Code 和 Codex。</span><span lang="en">The bundled Agent Skill installs into Claude Code and Codex in one click, from the Settings tab.</span></p>
             <ul class="bullets">
               <li><span lang="zh-Hant">輸入 <code>/agent-usage-widget</code>，立即查看剩餘百分比和回復 100% 的時間。</span><span lang="en">Type <code>/agent-usage-widget</code> for the remaining percentages and when they return to 100%.</span></li>
@@ -541,15 +541,21 @@
 Claude　還能用 62%　5 小時額度 · 3 小時 41 分後重置
 Codex 　還能用 88%　每週額度 · 4 天後重置
 
-資料來源：本機小工具快取 · 更新於 2 分鐘前</pre>
+Gemini 桌面版　5 小時剩餘 74%
+Antigravity　Gemini Models · 5 小時剩餘 65%
+
+資料來源：小工具快取 · 30 秒前更新</pre>
               <pre lang="en"><b>&gt; /agent-usage-widget</b>
 
 Claude   62% left   5-hour window · resets in 03:41
 Codex    88% left   weekly window · resets in 4 days
 
-Source: local widget cache · 2 minutes ago</pre>
+Gemini desktop   74% left   5-hour window
+Antigravity      65% left   Gemini Models · 5 hours
+
+Source: widget cache · updated 30 seconds ago</pre>
             </div>
-            <p class="term-caption"><span lang="zh-Hant">以上為範例；實際顯示的是這台 Mac 的資料。</span><span lang="en">Illustrative output; the real numbers come from your own Mac.</span></p>
+            <p class="term-caption"><span lang="zh-Hant">範例數字。實際數字來自這台 Mac 登入的各服務帳號。</span><span lang="en">Sample readings. Actual values reflect the service accounts signed in on this Mac.</span></p>
           </div>
         </article>
       </div>
@@ -561,7 +567,7 @@ Source: local widget cache · 2 minutes ago</pre>
       <div class="section-head">
         <p class="eyebrow"><span lang="zh-Hant">隱私</span><span lang="en">Privacy</span></p>
         <h2><span lang="zh-Hant">登入資料只用來向原服務查詢額度。</span><span lang="en">No product account, no telemetry, no remote backend.</span></h2>
-        <p class="section-lede reading"><span lang="zh-Hant">取得即時額度時，小工具會使用這台 Mac 現有的登入狀態，連到 Claude 與 OpenAI 自己的用量端點。登入資料不會寫入小工具快取，也不會傳給作者或其他第三方。</span><span lang="en">Live quota still connects to Claude’s and OpenAI’s own endpoints, so this is not fully offline. The real boundary is that login material never leaves the native bridge.</span></p>
+        <p class="section-lede reading"><span lang="zh-Hant">Claude、Codex 沿用本機登入向各自服務查詢。Gemini 桌面版讀取已開啟的「用量限制」。Antigravity 由官方 agy 查詢，必要時顯示 App 或 IDE 的快取。</span><span lang="en">Claude and Codex use their existing sign-ins. Gemini desktop exposes quota in its open Usage limits pane. The official Antigravity CLI reads account quota, with a local App or IDE snapshot as a fallback.</span></p>
       </div>
       <div class="privacy-grid">
         <article class="privacy-card"><h3><span lang="zh-Hant">會使用的資料</span><span lang="en">Read and retained</span></h3><ul class="privacy-list"><li><span lang="zh-Hant">現有的 Claude、Codex 登入狀態，只用於向原服務查詢額度</span><span lang="en">Existing login material in memory, only for each service’s own usage endpoint</span></li><li><span lang="zh-Hant">服務回傳的剩餘百分比、重置時間和模型名稱</span><span lang="en">Quota percentages, reset timing, and model labels returned by each service</span></li><li><span lang="zh-Hant">保存在本機的非敏感額度數字、資料狀態和更新時間</span><span lang="en">Cached non-sensitive percentages, status, and timestamps</span></li></ul></article>
@@ -576,11 +582,11 @@ Source: local widget cache · 2 minutes ago</pre>
       <div class="section-head">
         <p class="eyebrow"><span lang="zh-Hant">下載</span><span lang="en">Download</span></p>
         <h2><span lang="zh-Hant">選一種安裝方式，幾分鐘就能開始。</span><span lang="en">Drag it in, or set it all up at once.</span></h2>
-        <p class="section-lede reading"><span lang="zh-Hant">兩種安裝檔都適用 Apple Silicon，並已內建執行所需元件；不用先安裝 Node 或 Xcode。</span><span lang="en">Both 0.2.6 arm64 installers carry the reviewed Node runtime. Your Mac needs neither Node nor Xcode first.</span></p>
+        <p class="section-lede reading"><span lang="zh-Hant">兩種安裝檔都適用 Apple Silicon，並已內建執行所需元件；不用先安裝 Node 或 Xcode。</span><span lang="en">Both 0.3.1 arm64 installers carry the reviewed Node runtime. Your Mac needs neither Node nor Xcode first.</span></p>
       </div>
       <div class="install-grid">
-        <article class="installer installer--primary"><div class="stack stack--tight"><span class="installer-meta">DMG · 0.2.6 · ARM64</span><h3><span lang="zh-Hant">手動安裝（建議）</span><span lang="en">Drag to Applications</span></h3><p><span lang="zh-Hant">把 App 拖到「應用程式」，首次開啟後再依需要啟用開機啟動和 Agent Skill。</span><span lang="en">You decide when to enable launch at login and when to install the Agent Skill.</span></p></div><a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.2.6/AgentUsageWidget-0.2.6-arm64.dmg"><span lang="zh-Hant">下載 DMG</span><span lang="en">Download .dmg</span></a></article>
-        <article class="installer"><div class="stack stack--tight"><span class="installer-meta">PKG · 0.2.6 · ARM64</span><h3><span lang="zh-Hant">自動完成設定</span><span lang="en">Set everything up</span></h3><p><span lang="zh-Hant">一次安裝 App、設為登入時啟動，並加入 Agent Skill。之後仍可完整移除。</span><span lang="en">Installs the app, sets up launch at login, and adds the Agent Skill. Still fully removable afterwards.</span></p></div><a class="button" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.2.6/AgentUsageWidget-0.2.6-arm64.pkg"><span lang="zh-Hant">下載 PKG 安裝包</span><span lang="en">Download .pkg</span></a></article>
+        <article class="installer installer--primary"><div class="stack stack--tight"><span class="installer-meta">DMG · 0.3.1 · ARM64</span><h3><span lang="zh-Hant">手動安裝（建議）</span><span lang="en">Drag to Applications</span></h3><p><span lang="zh-Hant">把 App 拖到「應用程式」，首次開啟後再依需要啟用開機啟動和 Agent Skill。</span><span lang="en">You decide when to enable launch at login and when to install the Agent Skill.</span></p></div><a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.3.1/AgentUsageWidget-0.3.1-arm64.dmg"><span lang="zh-Hant">下載 DMG</span><span lang="en">Download .dmg</span></a></article>
+        <article class="installer"><div class="stack stack--tight"><span class="installer-meta">PKG · 0.3.1 · ARM64</span><h3><span lang="zh-Hant">自動完成設定</span><span lang="en">Set everything up</span></h3><p><span lang="zh-Hant">一次安裝 App、設為登入時啟動，並加入 Agent Skill。之後仍可完整移除。</span><span lang="en">Installs the app, sets up launch at login, and adds the Agent Skill. Still fully removable afterwards.</span></p></div><a class="button" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.3.1/AgentUsageWidget-0.3.1-arm64.pkg"><span lang="zh-Hant">下載 PKG 安裝包</span><span lang="en">Download .pkg</span></a></article>
       </div>
       <aside class="gatekeeper">
         <h3><span lang="zh-Hant">已通過 macOS 安全驗證</span><span lang="en">It passes Gatekeeper on first launch</span></h3>
@@ -596,8 +602,9 @@ Source: local widget cache · 2 minutes ago</pre>
         <h2><span lang="zh-Hant">下載前，你可能想先知道。</span><span lang="en">Clear before you install.</span></h2>
       </div>
       <div class="faq">
-        <details><summary><span lang="zh-Hant">這是 Anthropic 或 OpenAI 的官方工具嗎？</span><span lang="en">Is this an official Anthropic or OpenAI tool?</span></summary><p><span lang="zh-Hant">不是。這是獨立開發的非官方工具。Claude 或 OpenAI 若調整登入方式或用量端點，小工具可能暫時讀不到資料，或與官方頁面顯示不同；請以官方頁面為準。</span><span lang="en">No. It is an unofficial, best-effort integration. Endpoint, login, or service changes can cause failures or differences; the provider’s own pages are authoritative.</span></p></details>
-        <details><summary><span lang="zh-Hant">「即時」資料是什麼意思？</span><span lang="en">Does “live” mean officially guaranteed accuracy?</span></summary><p><span lang="zh-Hant">代表最近一次向服務查詢額度時成功取得資料，不代表官方保證數字完全準確。若畫面顯示「快取」或「已過期」，也會附上資料時間；無法取得時則會說明是登入、權限或服務連線問題。</span><span lang="en">No. Live only means the latest request to that service endpoint succeeded. Cached and stale show the data’s age, and unavailable explains a missing sign-in, a denied permission, or a service failure.</span></p></details>
+        <details><summary><span lang="zh-Hant">這是服務商的官方工具嗎？</span><span lang="en">Is this an official provider app?</span></summary><p><span lang="zh-Hant">不是。這是獨立開發的非官方工具。服務商若調整登入方式、用量頁或查詢介面，小工具可能暫時讀不到資料，或與官方頁面顯示不同；請以官方頁面為準。</span><span lang="en">No. It is an unofficial, best-effort integration. Endpoint, login, or service changes can cause failures or differences; the provider’s own pages are authoritative.</span></p></details>
+        <details><summary><span lang="zh-Hant">「即時」資料是什麼意思？</span><span lang="en">What does “live” mean?</span></summary><p><span lang="zh-Hant">表示最近一次從服務或官方用量頁成功取得讀值。若畫面顯示「快取」或「已過期」，也會附上資料時間；無法取得時則會說明是登入、權限或服務連線問題。</span><span lang="en">The latest refresh received a reading from the service or its usage pane. Cached and stale show the data’s age, and unavailable explains a missing sign-in, a denied permission, or a service failure.</span></p></details>
+        <details><summary><span lang="zh-Hant">Gemini 桌面版如何自動更新？</span><span lang="en">How does Gemini desktop refresh?</span></summary><p><span lang="zh-Hant">從小工具的額度頁點「讀取 Gemini 用量」，允許小工具使用 macOS 輔助使用權限，並保持 Gemini 設定的「用量限制」開啟。視窗可留在背景，小工具會每分鐘重新載入。Antigravity 有自己的額度卡。</span><span lang="en">Choose “Read Gemini usage” in Quota, grant the widget Accessibility access and leave Gemini’s Settings → Usage limits open. It can stay in the background while the widget reloads it every minute. Antigravity has its own quota card.</span></p></details>
         <details><summary><span lang="zh-Hant">為什麼 macOS 會詢問「Claude Safe Storage」權限？</span><span lang="en">Why does the Claude Safe Storage prompt appear?</span></summary><p><span lang="zh-Hant">為了取得 Claude 即時額度，小工具會沿用你在 Claude Desktop 的登入狀態，因此 macOS 會詢問是否允許存取。「允許」只同意這一次；「永遠允許」可避免每分鐘更新時重複詢問。你也可以在設定中完全關閉這項權限。</span><span lang="en">Claude’s live quota reuses the existing Claude Desktop session. Allow grants one access; Always Allow avoids a repeat prompt on every minute’s refresh. You can also disable Claude Keychain access on its own.</span></p></details>
         <details><summary><span lang="zh-Hant">如何完整移除？</span><span lang="en">How do I remove everything?</span></summary><p><span lang="zh-Hant">先到設定關閉「登入時啟動」，再從桌面卡片按右鍵並選擇結束。接著刪除「應用程式」中的 App、本機 Agent Skill 和非敏感快取；若使用 PKG 安裝，也可以一併移除安裝收據。</span><span lang="en">Turn off launch at login in Settings, quit from the card’s context menu, then remove the app, local Skill, and non-sensitive cache. A PKG install can also have its receipt forgotten.</span></p></details>
       </div>
@@ -607,7 +614,7 @@ Source: local widget cache · 2 minutes ago</pre>
 
 <footer>
   <div class="wrap footer-grid">
-    <div class="stack stack--tight"><strong>Agent Usage Widget 0.2.6</strong><p class="footer-copy"><span lang="zh-Hant">支援 macOS 13 以上與 Apple Silicon，使用 Developer ID 簽章並通過 Apple 公證。本工具由獨立開發者製作，與 Anthropic、OpenAI 或 GitHub 無關；額度數字僅供參考。</span><span lang="en">macOS 13+ · Apple Silicon · Developer ID signed and Apple notarized. Not an official Anthropic, OpenAI or GitHub tool and not affiliated with them. Quota values are informational.</span></p></div>
+    <div class="stack stack--tight"><strong>Agent Usage Widget 0.3.1</strong><p class="footer-copy"><span lang="zh-Hant">支援 macOS 13 以上與 Apple Silicon，使用 Developer ID 簽章並通過 Apple 公證。本工具由獨立開發者製作，與 Anthropic、OpenAI 或 GitHub 無關；額度數字僅供參考。</span><span lang="en">macOS 13+ · Apple Silicon · Developer ID signed and Apple notarized. Not an official Anthropic, OpenAI or GitHub tool and not affiliated with them. Quota values are informational.</span></p></div>
     <div class="footer-links"><a href="#features"><span lang="zh-Hant">功能</span><span lang="en">Features</span></a><a href="#privacy"><span lang="zh-Hant">隱私</span><span lang="en">Privacy</span></a><a href="#install"><span lang="zh-Hant">下載</span><span lang="en">Download</span></a><a href="https://github.com/estellacoding/agent-usage-widget-releases/releases"><span lang="zh-Hant">版本紀錄</span><span lang="en">Releases</span></a></div>
   </div>
 </footer>
