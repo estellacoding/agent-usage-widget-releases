@@ -641,16 +641,16 @@ Resets in about 3d 8h</pre>
   <section class="section section--soft" id="privacy">
     <div class="wrap">
       <div class="section-head">
-        <h2><span lang="zh-Hant">帳號與本機資料</span><span lang="en">Account access and local data</span></h2>
-        <p class="section-lede reading"><span lang="zh-Hant">本工具沿用 Mac 登入帳號的各個 AI 平台查詢額度。</span><span lang="en">The widget checks quota using the AI platform accounts you’re signed in to on this Mac.</span></p>
+        <h2><span lang="zh-Hant">你的 AI 帳號和資料</span><span lang="en">Your AI accounts and data</span></h2>
+        <p class="section-lede reading"><span lang="zh-Hant">小工具會用你在這台 Mac 上登入的 AI 帳號，查看還剩多少額度。</span><span lang="en">The widget checks how much quota you have left using the AI accounts you’re signed in to on this Mac.</span></p>
       </div>
       <div class="privacy-grid">
         <article class="privacy-card">
-          <h3><span lang="zh-Hant">各 AI 平台的資料來源</span><span lang="en">Quota sources by AI platform</span></h3>
+          <h3><span lang="zh-Hant">小工具怎麼查額度？</span><span lang="en">How does the widget check my quota?</span></h3>
           <ul class="privacy-list">
-            <li><span lang="zh-Hant">Codex 使用這台 Mac 的 Codex 登入狀態查詢額度。無法連線時，若有先前的額度紀錄，會標示為「快取」或「過期」</span><span lang="en">Codex uses your Codex sign-in on this Mac. If the service is unreachable and a previous reading is available, it’s marked Cached or Stale</span></li>
-            <li><span lang="zh-Hant">Claude 經你允許後，使用 Claude 桌面版的登入資料查詢</span><span lang="en">Claude uses your Claude Desktop sign-in with your permission</span></li>
-            <li><span lang="zh-Hant">Antigravity 優先讀取官方命令列工具 <code>agy</code> 回報的額度。若改用 App 或 IDE 上次儲存的讀值，小工具會標示來源</span><span lang="en">Antigravity reads quota from Google’s <code>agy</code> command-line tool. If it uses a saved reading from the app or IDE, the widget labels the source</span></li>
+            <li><span lang="zh-Hant">如果連不上 <strong>Codex</strong>，小工具會找上次的紀錄。「快取」表示這是之前查到的額度，「過期」表示數字可能已經變了。</span><span lang="en">If the widget can’t reach <strong>Codex</strong>, it looks for an earlier reading. “Cached” shows the last known quota. “Stale” means that number may have changed.</span></li>
+            <li><span lang="zh-Hant">你同意後，小工具才會用你在 <strong>Claude 桌面版</strong>登入的帳號查額度。</span><span lang="en">With your permission, the widget checks the quota for the account you use in <strong>Claude Desktop</strong>.</span></li>
+            <li><span lang="zh-Hant">小工具先用 Google 的官方工具 <code>agy</code> 查 <strong>Antigravity</strong> 額度。如果用的是桌面版或程式編輯器上次存下的數字，畫面會標明來源。</span><span lang="en">The widget first checks <strong>Antigravity</strong> quota with Google’s <code>agy</code> tool. If it shows a number saved by the desktop app or code editor, it tells you which one it came from.</span></li>
           </ul>
         </article>
         <article class="privacy-card">
