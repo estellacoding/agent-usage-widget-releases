@@ -8,14 +8,14 @@
 <meta property="og:title" content="Agent Usage Widget｜在 Mac 桌面看 AI 剩餘額度">
 <meta property="og:description" content="把 Codex、Claude 和 Google Antigravity 的卡片放在順手的位置，也可以分到不同螢幕。看圓環就知道還剩多少額度，點開卡片可查重置時間。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=5e953dc94110">
+<meta property="og:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=3436df81c2e1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Agent Usage Widget 的三張桌面卡片，顯示 Codex、Claude 和 Antigravity 的剩餘百分比">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Agent Usage Widget｜在 Mac 桌面看 AI 剩餘額度">
 <meta name="twitter:description" content="把 Codex、Claude 和 Google Antigravity 的卡片放在順手的位置，也可以分到不同螢幕。看圓環就知道還剩多少額度，點開卡片可查重置時間。">
-<meta name="twitter:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=5e953dc94110">
+<meta name="twitter:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=3436df81c2e1">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
 <script>
@@ -258,17 +258,17 @@
     position: absolute;
     width: 29%;
     aspect-ratio: 1;
-    background: url("assets/quota-cards-zh.png?v=0.5.4") left center / auto 100% no-repeat;
+    background: url("assets/quota-cards-zh.png?v=0.5.5") left center / auto 100% no-repeat;
   }
-  [data-lang="en"] .placement-card { background-image: url("assets/quota-cards-en.png?v=0.5.4"); }
+  [data-lang="en"] .placement-card { background-image: url("assets/quota-cards-en.png?v=0.5.5"); }
   .placement-card--codex { top: 6%; left: 4%; }
   .placement-card--claude { right: 4%; bottom: 6%; background-position-x: center; }
   .placement-card--antigravity { top: 20%; right: 10%; background-position-x: right; }
   .placement-card--codex { border: 0; padding: 0; cursor: pointer; border-radius: 12%; }
   .placement-card--codex[aria-pressed="true"] {
-    background: url("assets/quota-controls-zh.png?v=0.5.4") center 20% / 94.44% auto no-repeat;
+    background: url("assets/quota-controls-zh.png?v=0.5.5") center 20% / 94.44% auto no-repeat;
   }
-  [data-lang="en"] .placement-card--codex[aria-pressed="true"] { background-image: url("assets/quota-controls-en.png?v=0.5.4"); }
+  [data-lang="en"] .placement-card--codex[aria-pressed="true"] { background-image: url("assets/quota-controls-en.png?v=0.5.5"); }
   .placement-example[data-layout="default"] .placement-screen {
     display: flex;
     flex-direction: column;
@@ -471,7 +471,7 @@
           <span lang="en">See your remaining quota on your Mac desktop. Move each card independently.<br>Works with Codex, Claude and <span class="service-name">Google Antigravity</span>.</span>
         </p>
         <div class="actions">
-          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.4/AgentUsageWidget-0.5.4-arm64.dmg">
+          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.5/AgentUsageWidget-0.5.5-arm64.dmg">
             <span lang="zh-Hant">免費下載 Mac 版</span><span lang="en">Download free for Mac</span>
           </a>
           <a href="#install"><span lang="zh-Hant">查看安裝方式</span><span lang="en">Installation options</span></a>
@@ -485,8 +485,8 @@
 
       <figure class="hero-shot">
         <div class="shot-stage">
-          <img lang="zh-Hant" src="assets/quota-cards-zh.png?v=0.5.4" width="864" height="288" alt="每週剩餘額度依序為 Codex 76%、Claude 71%、Antigravity 86%">
-          <img lang="en" src="assets/quota-cards-en.png?v=0.5.4" width="864" height="288" alt="Weekly quota remaining: Codex 76%, Claude 71% and Antigravity 86%.">
+          <img lang="zh-Hant" src="assets/quota-cards-zh.png?v=0.5.5" width="864" height="288" alt="每週剩餘額度依序為 Codex 76%、Claude 71%、Antigravity 86%">
+          <img lang="en" src="assets/quota-cards-en.png?v=0.5.5" width="864" height="288" alt="Weekly quota remaining: Codex 76%, Claude 71% and Antigravity 86%.">
         </div>
         <figcaption class="shot-caption">
           <span class="quota-warning" lang="zh-Hant"><span>剩餘額度低於 20% 時，</span><wbr><span>圓環出現警示色</span></span>
@@ -507,9 +507,9 @@
       <div class="features">
         <article class="feature">
           <div class="feature-copy">
-            <h3><span lang="zh-Hant">每張卡片可分開放置，也能收合成小泡泡，需要時再展開</span><span lang="en">Place each card separately, or collapse them into a bubble until you need them</span></h3>
+            <h3><span lang="zh-Hant">卡片可彈性移動位置，也能一次收合，需要時再展開</span><span lang="en">Move the cards where you like, collapse them together, and expand them when you need them</span></h3>
             <p><span lang="zh-Hant">Codex、Claude 和 Antigravity 預設從主螢幕左上角往下排列。按住任一卡片就能拖曳，也能移到外接螢幕。想排回原位，點開卡片選「回復預設」，三張卡片就會回到左上角，顯示每週額度。</span><span lang="en">Codex, Claude and Antigravity start in a column at the top left of your main display. Drag any card to a new spot or another monitor. Open a card and choose Reset to bring all three back to the top left with weekly quota selected.</span></p>
-            <p><span lang="zh-Hant">「設定」裡的「桌面卡片外觀」可以收合或展開三張卡片、調整各卡片的位置，以及選擇額度週期。點開卡片選「收合」，桌面就只留下一顆可拖曳的小泡泡。點它或到設定選「展開卡片」，三張卡片就會回到上次的位置。</span><span lang="en">Open Desktop card appearance in Settings to collapse or expand the cards, position each one or choose a quota period. Choose Fold on a card to leave a single draggable bubble on the desktop. Click it or choose Expand cards in Settings to restore all three saved positions.</span></p>
+            <p><span lang="zh-Hant">在「設定」的「桌面卡片外觀」裡，從「桌面卡片位置」選一個角落或中央，就能將三張卡片一起移過去。想只移動一張，從「各個卡片位置」選擇品牌和位置。點開卡片選「收合」，桌面就只留下一顆可拖曳的小泡泡。點它或到設定選「展開卡片」，三張卡片就會回到上次的位置。</span><span lang="en">In Settings, open Desktop card appearance. Choose a corner or the center under Desktop card position to move the three cards together. Under Individual card positions, choose a brand to move just that card. Choose Fold on a card to leave a single draggable bubble on the desktop. Click it or choose Expand cards in Settings to restore all three saved positions.</span></p>
             <p><span lang="zh-Hant">切回編輯器時，卡片會留在視窗後面。Dock 和選單列都不會多一個圖示。</span><span lang="en">When you return to your editor, the cards stay behind its window. They take up no space in the Dock or menu bar.</span></p>
           </div>
           <div class="placement-demo">
@@ -529,7 +529,7 @@
               </figure>
             </div>
             <button class="button" type="button" data-demo-toggle aria-controls="desktop-example" hidden>
-              <span class="custom-layout"><span lang="zh-Hant">回復預設樣式</span><span lang="en">Restore default layout</span></span>
+              <span class="custom-layout"><span lang="zh-Hant">回復預設</span><span lang="en">Restore defaults</span></span>
               <span class="default-layout"><span lang="zh-Hant">再看自訂排列</span><span lang="en">Show custom layout</span></span>
             </button>
           </div>
@@ -537,13 +537,13 @@
 
         <section class="feature feature--flip" id="bubble-quota" aria-labelledby="bubble-heading">
           <div class="feature-copy">
-            <h3 id="bubble-heading"><span lang="zh-Hant">滑過泡泡，查看每週剩餘額度</span><span lang="en">Hover over the bubble to check weekly quota</span></h3>
+            <h3 id="bubble-heading"><span lang="zh-Hant">滑鼠移至圖示，可查看每週剩餘額度</span><span lang="en">Hover over the icon to see your remaining weekly quota</span></h3>
             <p><span lang="zh-Hant">卡片收合後，把滑鼠移到泡泡的一段弧線上，中央就會顯示該服務的每週剩餘百分比。白色是 Codex，橘色是 Claude，藍色是 Antigravity。</span><span lang="en">With the cards collapsed, hover over an arc to see that service’s weekly quota remaining. White is Codex, orange is Claude, and blue is Antigravity.</span></p>
             <p><span lang="zh-Hant">移開滑鼠，泡泡就會回到原本的圖示。點一下泡泡，即可展開全部卡片。</span><span lang="en">Move the pointer away to bring back the icon. Click anywhere on the bubble to expand all three cards.</span></p>
           </div>
           <figure class="bubble-example">
             <button class="bubble-icon" type="button" aria-controls="bubble-sample-cards" aria-expanded="false" aria-label="展開範例卡片">
-              <img src="assets/quota-bubble.png?v=0.5.4" width="120" height="120" alt="">
+              <img src="assets/quota-bubble.png?v=0.5.5" width="120" height="120" alt="">
               <span class="bubble-value" hidden aria-hidden="true"></span>
             </button>
             <div class="bubble-keys" role="group" aria-label="選擇服務，預覽每週餘額">
@@ -552,8 +552,8 @@
               <button type="button" aria-pressed="false" data-provider="antigravity" data-quota="86%" style="--swatch:var(--icon-antigravity)">Antigravity</button>
             </div>
             <div class="bubble-cards" id="bubble-sample-cards" hidden>
-              <img lang="zh-Hant" src="assets/quota-cards-zh.png?v=0.5.4" width="864" height="288" alt="每週可用額度範例，Codex 76%、Claude 71%、Antigravity 86%">
-              <img lang="en" src="assets/quota-cards-en.png?v=0.5.4" width="864" height="288" alt="Sample weekly quota remaining: Codex 76%, Claude 71%, Antigravity 86%">
+              <img lang="zh-Hant" src="assets/quota-cards-zh.png?v=0.5.5" width="864" height="288" alt="每週可用額度範例，Codex 76%、Claude 71%、Antigravity 86%">
+              <img lang="en" src="assets/quota-cards-en.png?v=0.5.5" width="864" height="288" alt="Sample weekly quota remaining: Codex 76%, Claude 71%, Antigravity 86%">
               <button class="button" type="button" data-bubble-collapse><span lang="zh-Hant">收合範例卡片</span><span lang="en">Collapse sample cards</span></button>
             </div>
             <figcaption class="shot-caption"><span lang="zh-Hant">範例數值。也可以點選服務名稱查看。</span><span lang="en">Sample readings. You can also select a service by name.</span></figcaption>
@@ -562,8 +562,8 @@
 
         <article class="feature feature--flip">
           <div class="feature-copy">
-            <h3><span lang="zh-Hant">5 小時與每週額度分開查看</span><span lang="en">View five-hour and weekly quotas separately</span></h3>
-            <p><span lang="zh-Hant">三張圓環預設顯示每週餘額。圓環右下角標示目前的週期。點任一卡片選「顯示5H」或「顯示每週」，三張圓環會一起切換，重開後也會記住選擇。想查重置時間，點開卡片後選「額度明細」。Antigravity 依模型群組列出額度，每組先顯示 5 小時，再顯示每週。</span><span lang="en">All three rings start on weekly quota. The caption below each ring shows its period. Open any card and select 5 hours or Weekly to switch all three together. Your choice carries over after relaunch. To check reset times, open the card and choose Details. Antigravity lists the five-hour limit above the weekly limit for each model group.</span></p>
+            <h3><span lang="zh-Hant">分別查看 5 小時與每週額度</span><span lang="en">View five-hour and weekly quotas separately</span></h3>
+            <p><span lang="zh-Hant">三張圓環預設顯示每週餘額。服務有提供重置時間時，百分比下方會顯示倒數。點開任一卡片右下角的「卡片設定」，選「顯示5H」或「顯示每週」即可一起切換，重開後也會記住選擇。「額度明細」列出各週期的餘額和重置時間。Antigravity 依模型群組列出額度，每組先顯示 5 小時，再顯示每週。</span><span lang="en">The three rings start on weekly quota. A countdown below each percentage shows how long until the next reset when the service provides a reset time. Open Card settings on any card and choose 5 hours or Weekly to switch all three together. Your choice carries over after relaunch. Open Details to see the balance and reset time for each period. Antigravity lists the five-hour limit above the weekly limit for each model group.</span></p>
             <p><span lang="zh-Hant">額度每 60 秒更新一次，收合時也會更新。點開任一卡片後選「重新整理」，或在卡片上按右鍵選「立即刷新」，就能立即更新三個服務的額度。從卡片重新整理時，成功後會回到圓環，失敗可直接按「重試」。</span><span lang="en">Quota updates every 60 seconds, even while the cards are collapsed. To update all three services now, open any card and choose Refresh, or right-click a card and choose “Refresh now”. When you refresh from a card, its ring returns when the update finishes. If it fails, choose Retry.</span></p>
             <p><span lang="zh-Hant">想安排這週的工作，可以打開「配速」。選擇 Codex、Claude 或 Antigravity，就能查看本週的使用進度。Antigravity 還能切換模型群組，各組會從首次取得官方讀值起累積紀錄。</span><span lang="en">Open Pacing to plan the rest of your week. Choose Codex, Claude or Antigravity to see weekly progress. For Antigravity, select a model group. Its history starts with the first official reading.</span></p>
           </div>
@@ -580,15 +580,15 @@
             <p><span lang="zh-Hant">在 Claude Code 的紀錄裡，還能比較主線對話和平行子任務各占多少活動量，也能看到哪些工具回傳的文字最多。圖中的讀檔工具 <code>Read</code> 排名第一，占所有工具回傳字元數的 46%。</span><span lang="en">For Claude Code, you can also compare activity in the main conversation and its parallel subagents, and see which tools returned the most text. In the example, <code>Read</code> ranks first with 46% of all characters returned by tools.</span></p>
           </div>
           <div class="feature-art activity-shot" tabindex="0" role="region" aria-labelledby="activity-title">
-            <img lang="zh-Hant" src="assets/activity-zh.png?v=0.5.4" width="1440" height="3340" alt="範例中，sample-app 占 Claude Code 活動的 42%、Codex 活動的 51%。Claude Code 的主線對話占 55%，平行子任務占 45%。">
-            <img lang="en" src="assets/activity-en.png?v=0.5.4" width="1440" height="3340" alt="In the example, sample-app accounts for 42% of Claude Code activity and 51% of Codex activity. Claude Code activity is split 55% in the main conversation and 45% in parallel subagents.">
+            <img lang="zh-Hant" src="assets/activity-zh.png?v=0.5.5" width="1440" height="3340" alt="範例中，sample-app 占 Claude Code 活動的 42%、Codex 活動的 51%。Claude Code 的主線對話占 55%，平行子任務占 45%。">
+            <img lang="en" src="assets/activity-en.png?v=0.5.5" width="1440" height="3340" alt="In the example, sample-app accounts for 42% of Claude Code activity and 51% of Codex activity. Claude Code activity is split 55% in the main conversation and 45% in parallel subagents.">
           </div>
         </article>
 
         <article class="feature feature--flip">
           <div class="feature-copy">
-            <h3><span lang="zh-Hant">在 Claude Code 或 Codex 對話裡查額度</span><span lang="en">Check quota from a Claude Code or Codex chat</span></h3>
-            <p><span lang="zh-Hant">在小工具的「設定」安裝額度查詢指令（Agent Skill）。回到對話輸入 <code>/agent-usage-widget</code>，就能查到小工具上次更新時的餘額和重置時間。</span><span lang="en">Install the Agent Skill from the widget’s Settings. In your chat, type <code>/agent-usage-widget</code> to see the last balance and reset time the widget recorded.</span></p>
+            <h3><span lang="zh-Hant">在終端機對話裡查看額度</span><span lang="en">Check your quota in a terminal chat</span></h3>
+            <p><span lang="zh-Hant">在小工具的「設定」安裝 Agent Skill，開啟新的終端機對話。在 Claude Code 或 Antigravity CLI（<code>agy</code>）輸入 <code>/agent-usage-widget</code>，在 Codex 輸入 <code>$agent-usage-widget</code>，就能查看三個服務最近一次更新的餘額和重置時間。</span><span lang="en">Install the Agent Skill in Settings and open a new terminal chat. Enter <code>/agent-usage-widget</code> in Claude Code or Antigravity CLI (<code>agy</code>), or <code>$agent-usage-widget</code> in Codex, to see the latest recorded balance and reset time for all three services.</span></p>
             <p><span lang="zh-Hant">額度快用完時，可以請助手把已完成的工作和下一步記在專案裡。等額度恢復，再從那裡繼續。</span><span lang="en">When you’re running low, ask the agent to save what’s done and what to do next in your project. You can pick up there after the reset.</span></p>
           </div>
           <div class="feature-art feature-art--plain">
@@ -653,24 +653,24 @@ Resets in about 3d 8h</pre>
       <div class="install-grid">
         <article class="installer installer--primary">
           <div class="stack stack--tight">
-            <span class="installer-meta">DMG · 0.5.4</span>
+            <span class="installer-meta">DMG · 0.5.5</span>
             <h3><span lang="zh-Hant">手動安裝</span><span lang="en">Drag to Applications</span></h3>
             <p><span lang="zh-Hant">將 App 拖到「應用程式」並開啟。之後可以在「設定」開啟「開機自動啟動」，或加入對話用的額度查詢指令。</span><span lang="en">Drag the app to Applications and open it. You can turn on Launch at login or add the chat command later in Settings.</span></p>
           </div>
-          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.4/AgentUsageWidget-0.5.4-arm64.dmg"><span lang="zh-Hant">下載 DMG</span><span lang="en">Download DMG</span></a>
+          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.5/AgentUsageWidget-0.5.5-arm64.dmg"><span lang="zh-Hant">下載 DMG</span><span lang="en">Download DMG</span></a>
         </article>
         <article class="installer">
           <div class="stack stack--tight">
-            <span class="installer-meta">PKG · 0.5.4</span>
+            <span class="installer-meta">PKG · 0.5.5</span>
             <h3><span lang="zh-Hant">安裝時一併設定自動啟動</span><span lang="en">Set up launch at login</span></h3>
-            <p><span lang="zh-Hant">安裝程式會讓小工具在登入 Mac 時啟動，並替已安裝的 Claude Code 或 Codex 加入額度查詢指令。</span><span lang="en">The installer starts the widget at login and adds the quota command to Claude Code or Codex if they’re installed.</span></p>
+            <p><span lang="zh-Hant">安裝程式會讓小工具在登入 Mac 時啟動，並替已安裝的 Claude Code、Codex 或 Antigravity CLI（agy）加入額度查詢指令。</span><span lang="en">The installer starts the widget at login and adds the quota skill to any installed Claude Code, Codex or Antigravity CLI (agy) clients.</span></p>
           </div>
-          <a class="button" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.4/AgentUsageWidget-0.5.4-arm64.pkg"><span lang="zh-Hant">下載 PKG</span><span lang="en">Download PKG</span></a>
+          <a class="button" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.5/AgentUsageWidget-0.5.5-arm64.pkg"><span lang="zh-Hant">下載 PKG</span><span lang="en">Download PKG</span></a>
         </article>
       </div>
       <aside class="gatekeeper">
         <h3><span lang="zh-Hant">兩種安裝檔都已通過 Apple 公證</span><span lang="en">Both installers are signed and notarized</span></h3>
-        <p><span lang="zh-Hant">DMG 與 PKG 都有 Developer ID 簽章。若 macOS 顯示檔案損毀或無法驗證，請重新下載，並核對<a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.4">版本頁上的 SHA-256 校驗碼</a>。</span><span lang="en">The DMG and PKG both carry a Developer ID signature. If macOS reports a damaged or unverifiable file, download a fresh copy and check the <a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.4">SHA-256 checksum on the release page</a>.</span></p>
+        <p><span lang="zh-Hant">DMG 與 PKG 都有 Developer ID 簽章。若 macOS 顯示檔案損毀或無法驗證，請重新下載，並核對<a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.5">版本頁上的 SHA-256 校驗碼</a>。</span><span lang="en">The DMG and PKG both carry a Developer ID signature. If macOS reports a damaged or unverifiable file, download a fresh copy and check the <a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.5">SHA-256 checksum on the release page</a>.</span></p>
       </aside>
     </div>
   </section>
@@ -700,7 +700,7 @@ Resets in about 3d 8h</pre>
         </details>
         <details>
           <summary><span lang="zh-Hant">移除小工具和本機紀錄</span><span lang="en">Remove the widget and its local history</span></summary>
-          <p><span lang="zh-Hant">先在「設定」關閉「開機自動啟動」，用滑鼠右鍵點桌面卡片並結束小工具，再從「應用程式」移除 App。若要一併清掉額度歷史，請刪除 <code>~/.agent-usage-widget</code>。已安裝的 Skill 位於 <code>~/.claude/skills/agent-usage-widget</code> 或 <code>~/.codex/skills/agent-usage-widget</code>。</span><span lang="en">Turn off Launch at login in Settings, quit the widget from a card’s right-click menu, then remove the app from Applications. To clear quota history too, delete <code>~/.agent-usage-widget</code>. Installed copies of the Skill live in <code>~/.claude/skills/agent-usage-widget</code> or <code>~/.codex/skills/agent-usage-widget</code>.</span></p>
+          <p><span lang="zh-Hant">先在「設定」關閉「開機自動啟動」，用滑鼠右鍵點桌面卡片並結束小工具，再從「應用程式」移除 App。若要一併清掉額度歷史，請刪除 <code>~/.agent-usage-widget</code>。已安裝的 Skill 位於 各終端機工具的 skills 資料夾，名稱是 <code>agent-usage-widget</code>。可從 <code>~/.claude/skills</code>、<code>~/.codex/skills</code> 和 <code>~/.gemini/config/skills</code> 移除這個資料夾。</span><span lang="en">Turn off Launch at login in Settings, quit the widget from a card’s right-click menu, then remove the app from Applications. To clear quota history too, delete <code>~/.agent-usage-widget</code>. To remove the Skill, delete the <code>agent-usage-widget</code> folder from <code>~/.claude/skills</code>, <code>~/.codex/skills</code> and <code>~/.gemini/config/skills</code> where present.</span></p>
         </details>
       </div>
     </div>
@@ -729,7 +729,7 @@ Resets in about 3d 8h</pre>
       <a href="#faq"><span lang="zh-Hant">常見問題</span><span lang="en">FAQ</span></a>
       <a class="footer-email" href="mailto:stelladai1028@gmail.com"><span lang="zh-Hant">聯絡信箱</span><span lang="en">Email</span><br>stelladai1028@gmail.com</a>
     </nav>
-    <p class="footer-credit"><span>© <span data-copyright-year>2026</span> <span lang="en-US">All rights reserved.</span></span> <span><span lang="en-US">Powered by</span> <a href="https://estellacoding.github.io/blog/" lang="zh-TW">史戴拉</a></span></p>
+    <p class="footer-credit"><span>© <span data-copyright-year>2026</span> Agent Usage Widget</span> <span><span lang="en-US">by</span> <a href="https://estellacoding.github.io/blog/" lang="zh-TW">史戴拉</a></span></p>
   </div>
 </footer>
 
