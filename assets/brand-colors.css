@@ -1,0 +1,49 @@
+/* Shared by the website and its social preview. See docs/BRAND_COLORS.md. */
+:root {
+  --icon-codex: #ffffff;
+  --icon-claude: #de7356;
+  --icon-antigravity: #537fc4;
+  --bubble-center: #090a0d;
+  --footer-bg: #000000;
+  --footer-ink: #ffffff;
+  --footer-link: #cccccc;
+  --footer-muted: #bdbdbd;
+
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --bg-soft: #eff2f5;
+  --surface: #ffffff;
+  --surface-blue: #ecf1f9;
+  --ink: #1c2028;
+  --muted: #4f5967;
+  --quiet: #596473;
+  --line: #d7dde6;
+  --line-strong: #b8c3d2;
+  --control-line: #758397;
+  --accent: #42669d;
+  --accent-strong: #34507b;
+  --accent-ink: #ffffff;
+  --warning: #875819;
+  --shadow: 0 24px 70px rgb(16 17 22 / 13%);
+  --shadow-soft: 0 10px 34px rgb(16 17 22 / 8%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101116;
+  --bg-soft: #171b22;
+  --surface: #1d222b;
+  --surface-blue: #202d40;
+  --ink: #f4f4f6;
+  --muted: #c1cad6;
+  --quiet: #a9b4c2;
+  --line: #323a47;
+  --line-strong: #4b596d;
+  --control-line: #79879b;
+  --accent: #8fadd9;
+  --accent-strong: #b0c5e4;
+  --accent-ink: #101116;
+  --warning: #d4a35a;
+  --shadow: 0 24px 70px rgb(0 0 0 / 34%);
+  --shadow-soft: 0 10px 34px rgb(0 0 0 / 22%);
+}

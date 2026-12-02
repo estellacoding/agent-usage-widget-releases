@@ -8,14 +8,14 @@
 <meta property="og:title" content="Agent Usage Widget｜在 Mac 桌面看 AI 剩餘額度">
 <meta property="og:description" content="把 Codex、Claude 和 Google Antigravity 的卡片放在順手的位置，也可以分到不同螢幕。看圓環就知道還剩多少額度，點開卡片可查重置時間。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=0.5.3">
+<meta property="og:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=6129c00aa432">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Agent Usage Widget 的三張桌面卡片，顯示 Codex、Claude 和 Antigravity 的剩餘百分比">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Agent Usage Widget｜在 Mac 桌面看 AI 剩餘額度">
 <meta name="twitter:description" content="把 Codex、Claude 和 Google Antigravity 的卡片放在順手的位置，也可以分到不同螢幕。看圓環就知道還剩多少額度，點開卡片可查重置時間。">
-<meta name="twitter:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=0.5.3">
+<meta name="twitter:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=6129c00aa432">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
 <script>
@@ -36,49 +36,15 @@
   })();
 </script>
 
+<link rel="stylesheet" href="assets/brand-colors.css?v=3dd50b822b3b">
 <style>
   :root {
-    color-scheme: light;
-    --bg: #f5f4f1;
-    --bg-soft: #efeee9;
-    --surface: #ffffff;
-    --surface-blue: #eef1ff;
-    --ink: #171717;
-    --muted: #686868;
-    --quiet: #656561;
-    --line: #deddd8;
-    --line-strong: #c8c7c1;
-    --accent: #5368e8;
-    --accent-strong: #4055d4;
-    --accent-ink: #ffffff;
-    --warning: #a66a16;
-    --shadow: 0 24px 70px rgba(37, 42, 70, 0.13);
-    --shadow-soft: 0 10px 34px rgba(37, 42, 70, 0.08);
     --radius-sm: 12px;
     --radius: 20px;
     --radius-lg: 30px;
     --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", system-ui,
             "Helvetica Neue", sans-serif;
     --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
-  }
-
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #111216;
-    --bg-soft: #171920;
-    --surface: #1d1f27;
-    --surface-blue: #202641;
-    --ink: #f4f4f2;
-    --muted: #b2b1ad;
-    --quiet: #a0a19b;
-    --line: #30323b;
-    --line-strong: #444751;
-    --accent: #8493f4;
-    --accent-strong: #a3afff;
-    --accent-ink: #151729;
-    --warning: #d4a35a;
-    --shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
-    --shadow-soft: 0 10px 34px rgba(0, 0, 0, 0.22);
   }
 
   [data-lang="zh"] [lang="en"],
@@ -100,10 +66,11 @@
 
   img { display: block; max-width: 100%; }
   a { color: inherit; text-underline-offset: 0.2em; }
+  main :is(p, li) a, .actions a:not(.button) { color: var(--accent-strong); }
   button, a { -webkit-tap-highlight-color: transparent; }
   button { font: inherit; }
   a:focus-visible, button:focus-visible, summary:focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--accent) 68%, transparent);
+    outline: 3px solid var(--accent);
     outline-offset: 3px;
   }
 
@@ -162,12 +129,12 @@
   }
   .nav-links { display: flex; align-items: center; gap: clamp(0.9rem, 2vw, 1.6rem); }
   .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
-  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover { color: var(--accent-strong); text-decoration: underline; }
   .nav-actions { display: flex; align-items: center; gap: 0.55rem; }
   .control-group {
     display: inline-flex;
     padding: 0.18rem;
-    border: 1px solid var(--line);
+    border: 1px solid var(--control-line);
     border-radius: 999px;
     background: var(--surface);
   }
@@ -183,8 +150,9 @@
     font-size: 0.78rem;
     font-weight: 650;
   }
-  .control-group button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-  .theme-button { border: 1px solid var(--line); background: var(--surface); }
+  .control-group button:hover, .theme-button:hover { background: var(--surface-blue); color: var(--accent-strong); }
+  .control-group button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .theme-button { border: 1px solid var(--control-line); background: var(--surface); }
   .theme-button[aria-pressed="true"] { color: var(--accent-strong); }
 
   .hero { overflow: hidden; }
@@ -215,7 +183,7 @@
     justify-content: center;
     gap: 0.55rem;
     padding: 0.72rem 1.35rem;
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--control-line);
     border-radius: 999px;
     background: var(--surface);
     color: var(--ink);
@@ -225,7 +193,8 @@
   }
   .button:hover { transform: translateY(-1px); border-color: var(--accent); }
   .button--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .button--primary:hover { background: var(--accent-strong); }
+  .button:not(.button--primary):hover { color: var(--accent-strong); background: var(--surface-blue); }
+  .button--primary:hover { border-color: var(--accent-strong); background: var(--accent-strong); }
   .hero-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; color: var(--quiet); font-size: 0.78rem; }
   .hero-meta span { border: 1px solid var(--line); border-radius: 999px; padding: 0.28rem 0.58rem; }
 
@@ -310,7 +279,7 @@
     width: 47%;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: #090a0d;
+    background: var(--bubble-center);
     font: 700 8.5px/1 -apple-system, sans-serif;
   }
   .placement-bubble {
@@ -407,7 +376,7 @@
   summary::marker { color: var(--accent); }
   details p { color: var(--muted); padding: 0 0 1.1rem; }
 
-  footer { background: #000; color: #fff; }
+  footer { background: var(--footer-bg); color: var(--footer-ink); }
   .footer-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1.15fr);
@@ -418,19 +387,19 @@
   .footer-brand { grid-area: brand; }
   .footer-wordmark { display: flex; align-items: center; gap: 0.65rem; font-size: clamp(1.26rem, 1.8vw, 1.55rem); line-height: 1.2; }
   .footer-wordmark img { width: 2.15rem; height: 2.15rem; flex: none; }
-  .footer-copy { max-width: 40ch; margin-top: 1rem; color: #bdbdbd; font-size: 0.92rem; text-wrap: balance; }
+  .footer-copy { max-width: 40ch; margin-top: 1rem; color: var(--footer-muted); font-size: 0.92rem; text-wrap: balance; }
   .footer-guide { grid-area: guide; }
   .footer-releases { grid-area: releases; }
   .footer-contact { grid-area: contact; }
   .footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; min-width: 0; }
   .footer-column h2 { margin-bottom: 0.6rem; font-size: 1rem; line-height: 1.4; letter-spacing: normal; }
-  .footer-column a { display: inline-block; padding-block: 0.23rem; color: #ccc; font-size: 0.91rem; text-decoration: none; }
-  .footer-column a:hover, .footer-credit a:hover { color: #fff; text-decoration: underline; }
-  footer a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 2px; }
+  .footer-column a { display: inline-block; padding-block: 0.23rem; color: var(--footer-link); font-size: 0.91rem; text-decoration: none; }
+  .footer-column a:hover, .footer-credit a:hover { color: var(--footer-ink); text-decoration: underline; }
+  footer a:focus-visible { outline: 2px solid var(--footer-ink); outline-offset: 3px; border-radius: 2px; }
   .footer-email { overflow-wrap: anywhere; }
-  .footer-credit { grid-area: credit; align-self: end; margin: 0; color: #aaa; font-size: 0.82rem; }
+  .footer-credit { grid-area: credit; align-self: end; margin: 0; color: var(--footer-muted); font-size: 0.82rem; }
   .footer-credit > span { white-space: nowrap; }
-  .footer-credit a { color: #eee; }
+  .footer-credit a { color: var(--footer-link); }
   @media (max-width: 900px) {
     .footer-grid {
       grid-template-columns: 1fr 1fr 1.2fr;
@@ -825,7 +794,7 @@ Resets in about 3d 8h</pre>
       demoBubble.setPointerCapture(event.pointerId);
     });
     // Match the three round-capped strokes of the cropped favicon, frontmost stroke first.
-    var arcs = [[0, "86%", "#537fc4"], [90, "71%", "#de7356"], [180, "76%", "#fff"]];
+    var arcs = [[0, "86%", "var(--icon-antigravity)"], [90, "71%", "var(--icon-claude)"], [180, "76%", "var(--icon-codex)"]];
     function showWeeklyAt(event) {
       var box = demoBubble.getBoundingClientRect();
       var scale = 56 * 60 / 58;
