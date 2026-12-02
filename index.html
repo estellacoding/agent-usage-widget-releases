@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <title data-en="Agent Usage Widget | Codex, Claude and Antigravity quota on Mac">Agent Usage Widget｜在 Mac 查看 Codex、Claude 和 Antigravity 的剩餘額度</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="在 Mac 桌面查看 Codex、Claude 和 Google Antigravity 的剩餘額度與重置時間。額度每 60 秒更新一次。三張卡片可以跨螢幕擺放，也能一起收成螢幕左側的一顆泡泡。">
+<meta name="description" content="在 Mac 桌面查看 Codex、Claude 和 Google Antigravity 的剩餘額度與重置時間。額度每 60 秒更新一次。三張卡片可以跨螢幕擺放，也能一起收成一顆可拖曳的泡泡。">
 <meta property="og:title" content="Agent Usage Widget｜在 Mac 桌面看 AI 剩餘額度">
 <meta property="og:description" content="把 Codex、Claude 和 Google Antigravity 的卡片放在順手的位置，也可以分到不同螢幕。每張卡片都顯示剩餘額度和重置時間。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=0.5.0">
+<meta property="og:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=0.5.1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Agent Usage Widget 的三張桌面卡片，顯示 Codex、Claude 和 Antigravity 的剩餘百分比與重置倒數">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Agent Usage Widget｜在 Mac 桌面看 AI 剩餘額度">
 <meta name="twitter:description" content="把 Codex、Claude 和 Google Antigravity 的卡片放在順手的位置，也可以分到不同螢幕。每張卡片都顯示剩餘額度和重置時間。">
-<meta name="twitter:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=0.5.0">
+<meta name="twitter:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=0.5.1">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
 <script>
@@ -287,9 +287,9 @@
     position: absolute;
     width: 36%;
     aspect-ratio: 1;
-    background: url("assets/quota-cards-zh.png?v=0.5.0") left center / auto 100% no-repeat;
+    background: url("assets/quota-cards-zh.png?v=0.5.1") left center / auto 100% no-repeat;
   }
-  [data-lang="en"] .placement-card { background-image: url("assets/quota-cards-en.png?v=0.5.0"); }
+  [data-lang="en"] .placement-card { background-image: url("assets/quota-cards-en.png?v=0.5.1"); }
   .placement-card--codex { top: 6%; left: 4%; }
   .placement-card--claude { right: 4%; bottom: 6%; background-position-x: center; }
   .placement-card--antigravity { top: 20%; right: 10%; background-position-x: right; }
@@ -301,12 +301,27 @@
     width: 44px;
     height: 44px;
     border: 0;
-    border-radius: 50%;
+    border-radius: 25%;
     padding: 0;
     background: transparent;
-    cursor: pointer;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    z-index: 1;
   }
-  .placement-bubble img { width: 100%; height: auto; }
+  .placement-bubble:active { cursor: grabbing; }
+  .placement-bubble img { width: 100%; height: auto; pointer-events: none; }
+  .placement-destination {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: crosshair;
+  }
   .placement-example:not([data-folded]) .when-folded,
   .placement-example[data-folded] .when-open,
   .placement-example[data-folded] .placement-card { display: none; }
@@ -443,7 +458,7 @@
           <span lang="en">See your remaining quota and reset times on three Mac desktop cards you can move independently.<br>Works with Codex, Claude and <span class="service-name">Google Antigravity</span>.</span>
         </p>
         <div class="actions">
-          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.0/AgentUsageWidget-0.5.0-arm64.dmg">
+          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.1/AgentUsageWidget-0.5.1-arm64.dmg">
             <span lang="zh-Hant">免費下載 Mac 版</span><span lang="en">Download free for Mac</span>
           </a>
           <a href="#install"><span lang="zh-Hant">查看安裝方式</span><span lang="en">Installation options</span></a>
@@ -457,8 +472,8 @@
 
       <figure class="hero-shot">
         <div class="shot-stage">
-          <img lang="zh-Hant" src="assets/quota-cards-zh.png?v=0.5.0" width="1072" height="352" alt="Codex 剩 89%、Claude 剩 42%、Antigravity 剩 65%，每張卡片右上角都有收合與重新整理按鈕">
-          <img lang="en" src="assets/quota-cards-en.png?v=0.5.0" width="1072" height="352" alt="Codex has 89% left, Claude 42% and Antigravity 65%. Each card has collapse and refresh buttons at the top right.">
+          <img lang="zh-Hant" src="assets/quota-cards-zh.png?v=0.5.1" width="1072" height="352" alt="Codex 剩 89%、Claude 剩 42%、Antigravity 剩 65%，每張卡片右上角都有收合與重新整理按鈕">
+          <img lang="en" src="assets/quota-cards-en.png?v=0.5.1" width="1072" height="352" alt="Codex has 89% left, Claude 42% and Antigravity 65%. Each card has collapse and refresh buttons at the top right.">
         </div>
         <figcaption class="shot-caption">
           <span class="quota-warning" lang="zh-Hant"><span>剩餘額度低於 20% 時，</span><wbr><span>圓環出現警示色</span></span>
@@ -480,9 +495,9 @@
         <article class="feature">
           <div class="feature-copy">
             <h3><span lang="zh-Hant">三張卡片分開擺，一鍵收成一顆泡泡</span><span lang="en">Arrange three cards or fold them into one bubble</span></h3>
-            <p><span lang="zh-Hant">第一次開啟時，三張卡片會並排在主螢幕左上角。按住卡片，就能把它拖到桌面另一處或另一台螢幕。想騰出桌面空間時，按任一卡片右上角的向左箭頭，三張就會一起收成那台螢幕左側的一顆泡泡。</span><span lang="en">The cards start at the top left of your main display. Drag each one to any spot, even on another monitor. To clear your desktop, click the left arrow on any card. All three fold into one bubble on the left edge of that display.</span></p>
-            <p><span lang="zh-Hant">泡泡上的三圈由外到內依序是 Codex、Claude 和 Antigravity。游標停在泡泡上，就能看各自的剩餘百分比、重置時間和資料狀態。點一下泡泡，三張卡片就回到原位。下次開啟時，小工具也會記住收合狀態。</span><span lang="en">The bubble’s rings show Codex, Claude and Antigravity from the outside in. Hover to read each percentage, reset time and data status. Click the bubble to return all three cards to their spots. The widget remembers whether you left them folded.</span></p>
-            <p><span lang="zh-Hant">用鍵盤或 VoiceOver 操作時，可以在「設定」的「桌面卡片位置」選擇螢幕與位置，也能收合或展開三張卡片。只剩泡泡時，從 Spotlight 再次打開小工具就能回到設定。</span><span lang="en">With a keyboard or VoiceOver, use Desktop card positions in Settings to choose a display and position, or to fold and expand the cards. To get back to Settings while folded, reopen the widget from Spotlight.</span></p>
+            <p><span lang="zh-Hant">第一次開啟時，三張卡片會並排在主螢幕左上角。按住卡片，就能把它拖到桌面另一處或另一台螢幕。想騰出桌面空間時，按任一卡片右上角的向左箭頭，三張卡片就會一起收成一顆泡泡。</span><span lang="en">The cards start at the top left of your main display. Drag each one to any spot, even on another monitor. To clear your desktop, click the left arrow on any card. All three fold into one bubble.</span></p>
+            <p><span lang="zh-Hant">第一次收合時，螢幕左側會出現官網的三色圖示。按住泡泡就能拖到桌面另一處或另一台螢幕，下次收合或重開都會記住位置。游標停留可看三個服務的餘額和重置時間，點一下就能展開原來的三張卡片。</span><span lang="en">The first time you fold the cards, the site’s three-color gauge appears on the left. Drag the bubble anywhere on your desktop or to another monitor. It remembers its spot the next time you fold the cards or reopen the widget. Hover for each quota and reset time, or click to restore all three cards.</span></p>
+            <p><span lang="zh-Hant">用鍵盤或 VoiceOver 操作時，可以在「設定」的「桌面卡片位置」替卡片或泡泡選擇螢幕與位置，也能收合或展開三張卡片。只剩泡泡時，從 Spotlight 再次打開小工具就能回到設定。</span><span lang="en">With a keyboard or VoiceOver, use Desktop card positions in Settings to position a card or the bubble, or to fold and expand the cards. To get back to Settings while folded, reopen the widget from Spotlight.</span></p>
             <p><span lang="zh-Hant">切回編輯器時，卡片會留在視窗後面。Dock 和選單列都不會多一個圖示。</span><span lang="en">When you return to your editor, the cards stay behind its window. They take up no space in the Dock or menu bar.</span></p>
           </div>
           <div class="placement-demo">
@@ -491,18 +506,20 @@
                 <div class="placement-screen">
                   <span class="placement-card placement-card--codex" aria-hidden="true"></span>
                   <span class="placement-card placement-card--claude" aria-hidden="true"></span>
-                  <button class="placement-bubble when-folded" type="button" aria-controls="desktop-example" aria-expanded="false">
-                    <img lang="zh-Hant" src="assets/quota-bubble.png" width="120" height="120" alt="展開三張範例卡片">
-                    <img lang="en" src="assets/quota-bubble.png" width="120" height="120" alt="Expand the three sample cards">
+                  <button class="placement-destination when-folded" type="button"></button>
+                  <button class="placement-bubble when-folded" type="button" aria-controls="desktop-example" aria-expanded="false" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown">
+                    <img lang="zh-Hant" src="assets/quota-bubble.png?v=0.5.1" draggable="false" width="120" height="120" alt="展開三張範例卡片">
+                    <img lang="en" src="assets/quota-bubble.png?v=0.5.1" draggable="false" width="120" height="120" alt="Expand the three sample cards">
                   </button>
                 </div>
-                <figcaption class="shot-caption"><span class="when-open"><span lang="zh-Hant">主螢幕左上是 Codex，右下是 Claude</span><span lang="en">Main display with Codex at the top left and Claude at the bottom right</span></span><span class="when-folded"><span lang="zh-Hant">三個服務的額度收在主螢幕左側</span><span lang="en">All three quotas on the left edge of the main display</span></span></figcaption>
+                <figcaption class="shot-caption"><span class="when-open"><span lang="zh-Hant">主螢幕左上是 Codex，右下是 Claude</span><span lang="en">Main display with Codex at the top left and Claude at the bottom right</span></span><span class="when-folded"><span lang="zh-Hant">按住泡泡拖曳，點一下展開</span><span lang="en">Drag the bubble to move it. Click to expand.</span></span></figcaption>
               </figure>
               <figure>
-                <div class="placement-screen" aria-hidden="true">
-                  <span class="placement-card placement-card--antigravity"></span>
+                <div class="placement-screen">
+                  <span class="placement-card placement-card--antigravity" aria-hidden="true"></span>
+                  <button class="placement-destination when-folded" type="button"></button>
                 </div>
-                <figcaption class="shot-caption"><span class="when-open"><span lang="zh-Hant">Antigravity 放在外接螢幕</span><span lang="en">External display with Antigravity</span></span><span class="when-folded"><span lang="zh-Hant">外接螢幕的卡片也一起收起</span><span lang="en">The card on the external display folds away too</span></span></figcaption>
+                <figcaption class="shot-caption"><span class="when-open"><span lang="zh-Hant">Antigravity 放在外接螢幕</span><span lang="en">External display with Antigravity</span></span><span class="when-folded"><span lang="zh-Hant">在示範裡，也可點兩台螢幕的空白處擺放泡泡</span><span lang="en">In this demo, you can also click an empty spot on either display.</span></span></figcaption>
               </figure>
             </div>
             <button class="button" type="button" data-demo-toggle aria-controls="desktop-example" aria-expanded="true" hidden>
@@ -602,24 +619,24 @@ Resets in 2h 47m</pre>
       <div class="install-grid">
         <article class="installer installer--primary">
           <div class="stack stack--tight">
-            <span class="installer-meta">DMG · 0.5.0</span>
+            <span class="installer-meta">DMG · 0.5.1</span>
             <h3><span lang="zh-Hant">手動安裝</span><span lang="en">Drag to Applications</span></h3>
             <p><span lang="zh-Hant">將 App 拖到「應用程式」並開啟。之後可以在「設定」開啟「開機自動啟動」，或加入對話用的額度查詢指令。</span><span lang="en">Drag the app to Applications and open it. You can turn on Launch at login or add the chat command later in Settings.</span></p>
           </div>
-          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.0/AgentUsageWidget-0.5.0-arm64.dmg"><span lang="zh-Hant">下載 DMG</span><span lang="en">Download DMG</span></a>
+          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.1/AgentUsageWidget-0.5.1-arm64.dmg"><span lang="zh-Hant">下載 DMG</span><span lang="en">Download DMG</span></a>
         </article>
         <article class="installer">
           <div class="stack stack--tight">
-            <span class="installer-meta">PKG · 0.5.0</span>
+            <span class="installer-meta">PKG · 0.5.1</span>
             <h3><span lang="zh-Hant">安裝時一併設定自動啟動</span><span lang="en">Set up launch at login</span></h3>
             <p><span lang="zh-Hant">安裝程式會讓小工具在登入 Mac 時啟動，並替已安裝的 Claude Code 或 Codex 加入額度查詢指令。</span><span lang="en">The installer starts the widget at login and adds the quota command to Claude Code or Codex if they’re installed.</span></p>
           </div>
-          <a class="button" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.0/AgentUsageWidget-0.5.0-arm64.pkg"><span lang="zh-Hant">下載 PKG</span><span lang="en">Download PKG</span></a>
+          <a class="button" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.1/AgentUsageWidget-0.5.1-arm64.pkg"><span lang="zh-Hant">下載 PKG</span><span lang="en">Download PKG</span></a>
         </article>
       </div>
       <aside class="gatekeeper">
         <h3><span lang="zh-Hant">兩種安裝檔都已通過 Apple 公證</span><span lang="en">Both installers are signed and notarized</span></h3>
-        <p><span lang="zh-Hant">DMG 與 PKG 都有 Developer ID 簽章。若 macOS 顯示檔案損毀或無法驗證，請重新下載，並核對<a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.0">版本頁上的 SHA-256 校驗碼</a>。</span><span lang="en">The DMG and PKG both carry a Developer ID signature. If macOS reports a damaged or unverifiable file, download a fresh copy and check the <a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.0">SHA-256 checksum on the release page</a>.</span></p>
+        <p><span lang="zh-Hant">DMG 與 PKG 都有 Developer ID 簽章。若 macOS 顯示檔案損毀或無法驗證，請重新下載，並核對<a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.1">版本頁上的 SHA-256 校驗碼</a>。</span><span lang="en">The DMG and PKG both carry a Developer ID signature. If macOS reports a damaged or unverifiable file, download a fresh copy and check the <a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.1">SHA-256 checksum on the release page</a>.</span></p>
       </aside>
     </div>
   </section>
@@ -632,7 +649,7 @@ Resets in 2h 47m</pre>
       <div class="faq">
         <details>
           <summary><span lang="zh-Hant">拔除外接螢幕後，卡片會移到哪裡？</span><span lang="en">Where do my cards go when I unplug a display?</span></summary>
-          <p><span lang="zh-Hant">原本在外接螢幕上的卡片會暫時回到主螢幕，優先找空位。接回同一台螢幕時，卡片會回到原位。如果你在這段時間移動了某張卡片，那張卡片就會留在新位置。若是收合狀態，泡泡會暫時出現在主螢幕左側，接回後回到原本的螢幕。</span><span lang="en">Cards from the disconnected display move to the main display, using free space where available. Reconnect the same display and they return to their previous spots. If you move a card in the meantime, it stays where you put it. If the cards are folded, the bubble moves to the left edge of the main display until you reconnect.</span></p>
+          <p><span lang="zh-Hant">原本在外接螢幕上的卡片會暫時回到主螢幕，優先找空位。接回同一台螢幕時，卡片會回到原位。如果你在這段時間移動了某張卡片，那張卡片就會留在新位置。若是收合狀態，泡泡會暫時移到主螢幕。接回後會回到原位，期間重新擺放則會記住新位置。</span><span lang="en">Cards from the disconnected display move to the main display, using free space where available. Reconnect the same display and they return to their previous spots. If you move a card in the meantime, it stays where you put it. If the cards are folded, the bubble stays on the main display until you reconnect. Moving it again saves a new position.</span></p>
         </details>
         <details>
           <summary><span lang="zh-Hant">卡片顯示「快取」或「過期」</span><span lang="en">A card shows a cached or stale reading</span></summary>
@@ -657,7 +674,7 @@ Resets in 2h 47m</pre>
 
 <footer>
   <div class="wrap footer-grid">
-    <div class="stack stack--tight"><strong>Agent Usage Widget 0.5.0</strong><p class="footer-copy"><span lang="zh-Hant">獨立開發的 Mac 小工具，與 OpenAI、Anthropic、Google 或 GitHub 均無隸屬關係。</span><span lang="en">Independently developed for Mac. Unaffiliated with OpenAI, Anthropic, Google or GitHub.</span></p></div>
+    <div class="stack stack--tight"><strong>Agent Usage Widget 0.5.1</strong><p class="footer-copy"><span lang="zh-Hant">獨立開發的 Mac 小工具，與 OpenAI、Anthropic、Google 或 GitHub 均無隸屬關係。</span><span lang="en">Independently developed for Mac. Unaffiliated with OpenAI, Anthropic, Google or GitHub.</span></p></div>
     <div class="footer-links"><a href="#features"><span lang="zh-Hant">功能</span><span lang="en">Features</span></a><a href="#privacy"><span lang="zh-Hant">隱私</span><span lang="en">Privacy</span></a><a href="#install"><span lang="zh-Hant">下載</span><span lang="en">Download</span></a><a href="https://github.com/estellacoding/agent-usage-widget-releases/releases"><span lang="zh-Hant">版本紀錄</span><span lang="en">Releases</span></a></div>
   </div>
 </footer>
@@ -672,17 +689,108 @@ Resets in 2h 47m</pre>
     var desktopExample = document.getElementById("desktop-example");
     var demoToggle = document.querySelector("[data-demo-toggle]");
     var demoBubble = desktopExample.querySelector(".placement-bubble");
+    var screens = Array.from(desktopExample.querySelectorAll(".placement-screen"));
+    var bubbleSpot = { screen: screens[0], x: 0, y: 0.5 };
+    var drag = null;
+    var suppressClick = false;
     demoToggle.hidden = false;
+    function clamp(value, max) { return Math.max(0, Math.min(value, max)); }
+    function placeBubble(screen, x, y) {
+      bubbleSpot = { screen: screen, x: clamp(x, 1), y: clamp(y, 1) };
+      if (demoBubble.parentElement !== screen) screen.appendChild(demoBubble);
+      var left = bubbleSpot.x * 100 + "%", top = bubbleSpot.y * 100 + "%";
+      demoBubble.style.left = left;
+      demoBubble.style.top = top;
+      demoBubble.style.transform = "translate(-" + left + ", -" + top + ")";
+    }
+    function placeAt(screen, left, top) {
+      var box = screen.getBoundingClientRect();
+      placeBubble(screen, (left - box.left - screen.clientLeft) / Math.max(1, screen.clientWidth - demoBubble.offsetWidth),
+                          (top - box.top - screen.clientTop) / Math.max(1, screen.clientHeight - demoBubble.offsetHeight));
+    }
+    screens.forEach(function (screen) {
+      screen.querySelector(".placement-destination").addEventListener("click", function (event) {
+        if (event.detail === 0) {
+          placeBubble(screen, 0.5, 0.5);
+          demoBubble.focus();
+        } else {
+          placeAt(screen, event.clientX - demoBubble.offsetWidth / 2, event.clientY - demoBubble.offsetHeight / 2);
+        }
+      });
+    });
     function showFoldedExample(folded) {
+      if (drag) cancelDrag();
       desktopExample.toggleAttribute("data-folded", folded);
       demoToggle.setAttribute("aria-expanded", String(!folded));
+      if (folded) placeBubble(bubbleSpot.screen, bubbleSpot.x, bubbleSpot.y);
     }
     demoToggle.addEventListener("click", function () {
       showFoldedExample(!desktopExample.hasAttribute("data-folded"));
     });
-    demoBubble.addEventListener("click", function () {
+    demoBubble.addEventListener("click", function (event) {
+      if (suppressClick && event.detail !== 0) { suppressClick = false; return; }
       showFoldedExample(false);
       demoToggle.focus();
+    });
+    demoBubble.addEventListener("pointerdown", function (event) {
+      if (!event.isPrimary || event.button !== 0) return;
+      var rect = demoBubble.getBoundingClientRect();
+      drag = { id: event.pointerId, startX: event.clientX, startY: event.clientY,
+        grabX: event.clientX - rect.left, grabY: event.clientY - rect.top, moved: false };
+      suppressClick = false;
+      demoBubble.setPointerCapture(event.pointerId);
+    });
+    demoBubble.addEventListener("pointermove", function (event) {
+      if (!drag || event.pointerId !== drag.id) return;
+      if (!drag.moved && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 4) return;
+      drag.moved = true;
+      var area = desktopExample.getBoundingClientRect();
+      var screen = bubbleSpot.screen, box = screen.getBoundingClientRect();
+      var x = clamp(event.clientX - drag.grabX - area.left, area.width - demoBubble.offsetWidth);
+      var y = clamp(event.clientY - drag.grabY - area.top, area.height - demoBubble.offsetHeight);
+      demoBubble.style.left = (area.left + x - box.left - screen.clientLeft) + "px";
+      demoBubble.style.top = (area.top + y - box.top - screen.clientTop) + "px";
+      demoBubble.style.transform = "none";
+    });
+    demoBubble.addEventListener("pointerup", function (event) {
+      if (!drag || event.pointerId !== drag.id) return;
+      var drop = drag;
+      drag = null;
+      if (!drop.moved && Math.hypot(event.clientX - drop.startX, event.clientY - drop.startY) < 4) return;
+      suppressClick = true;
+      function distance(screen) {
+        var rect = screen.getBoundingClientRect();
+        return Math.hypot(Math.max(rect.left - event.clientX, 0, event.clientX - rect.right),
+                          Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom));
+      }
+      var screen = screens.reduce(function (best, next) { return distance(next) < distance(best) ? next : best; });
+      placeAt(screen, event.clientX - drop.grabX, event.clientY - drop.grabY);
+    });
+    function cancelDrag() {
+      if (!drag) return;
+      suppressClick = drag.moved;
+      drag = null;
+      placeBubble(bubbleSpot.screen, bubbleSpot.x, bubbleSpot.y);
+    }
+    demoBubble.addEventListener("pointercancel", cancelDrag);
+    demoBubble.addEventListener("lostpointercapture", cancelDrag);
+    demoBubble.addEventListener("keydown", function (event) {
+      var direction = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+      if (!direction) return;
+      event.preventDefault();
+      var screen = bubbleSpot.screen;
+      var x = bubbleSpot.x + direction[0] / 8, y = bubbleSpot.y + direction[1] / 8;
+      if (x < 0 || x > 1 || y < 0 || y > 1) {
+        var other = screens.find(function (item) { return item !== screen; });
+        var here = screen.getBoundingClientRect(), there = other.getBoundingClientRect();
+        if ((there.left - here.left) * direction[0] + (there.top - here.top) * direction[1] > 1) {
+          screen = other;
+          if (direction[0]) x = direction[0] > 0 ? 0 : 1;
+          if (direction[1]) y = direction[1] > 0 ? 0 : 1;
+        }
+      }
+      placeBubble(screen, x, y);
+      demoBubble.focus();
     });
 
     function applyLanguage(lang) {
@@ -690,6 +798,11 @@ Resets in 2h 47m</pre>
       root.lang = lang === "zh" ? "zh-Hant" : "en";
       document.title = lang === "zh" ? chineseTitle : title.dataset.en;
       themeButton.setAttribute("aria-label", lang === "zh" ? "深色外觀" : "Dark theme");
+      var destinations = lang === "zh" ? ["在主螢幕擺放泡泡", "在外接螢幕擺放泡泡"]
+                                       : ["Place the bubble on the main display", "Place the bubble on the external display"];
+      screens.forEach(function (screen, index) {
+        screen.querySelector(".placement-destination").setAttribute("aria-label", destinations[index]);
+      });
       languageButtons.forEach(function (button) {
         button.setAttribute("aria-pressed", String(button.dataset.setLang === lang));
       });
