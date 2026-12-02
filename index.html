@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <title data-en="Agent Usage Widget | Codex, Claude and Antigravity quota on Mac">Agent Usage Widget｜在 Mac 查看 Codex、Claude 和 Antigravity 的剩餘額度</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="在 Mac 桌面查看 Codex、Claude 和 Google Antigravity 的剩餘額度與重置時間。額度每 60 秒更新一次。三張卡片可以跨螢幕擺放，也能一起收成一顆可拖曳的泡泡。">
+<meta name="description" content="在 Mac 桌面查看 Codex、Claude 和 Google Antigravity 的剩餘額度。額度每 60 秒更新一次。三張卡片可以跨螢幕擺放，也能一起收成一顆可拖曳的泡泡。">
 <meta property="og:title" content="Agent Usage Widget｜在 Mac 桌面看 AI 剩餘額度">
-<meta property="og:description" content="把 Codex、Claude 和 Google Antigravity 的卡片放在順手的位置，也可以分到不同螢幕。每張卡片都顯示剩餘額度和重置時間。">
+<meta property="og:description" content="把 Codex、Claude 和 Google Antigravity 的卡片放在順手的位置，也可以分到不同螢幕。看圓環就知道還剩多少額度，點開卡片可查重置時間。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=0.5.2">
+<meta property="og:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=0.5.3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Agent Usage Widget 的三張桌面卡片，顯示 Codex、Claude 和 Antigravity 的剩餘百分比與重置倒數">
+<meta property="og:image:alt" content="Agent Usage Widget 的三張桌面卡片，顯示 Codex、Claude 和 Antigravity 的剩餘百分比">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Agent Usage Widget｜在 Mac 桌面看 AI 剩餘額度">
-<meta name="twitter:description" content="把 Codex、Claude 和 Google Antigravity 的卡片放在順手的位置，也可以分到不同螢幕。每張卡片都顯示剩餘額度和重置時間。">
-<meta name="twitter:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=0.5.2">
+<meta name="twitter:description" content="把 Codex、Claude 和 Google Antigravity 的卡片放在順手的位置，也可以分到不同螢幕。看圓環就知道還剩多少額度，點開卡片可查重置時間。">
+<meta name="twitter:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=0.5.3">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
 <script>
@@ -288,21 +288,31 @@
     position: absolute;
     width: 29%;
     aspect-ratio: 1;
-    background: url("assets/quota-cards-zh.png?v=0.5.2") left center / auto 100% no-repeat;
+    background: url("assets/quota-cards-zh.png?v=0.5.3") left center / auto 100% no-repeat;
   }
-  [data-lang="en"] .placement-card { background-image: url("assets/quota-cards-en.png?v=0.5.2"); }
+  [data-lang="en"] .placement-card { background-image: url("assets/quota-cards-en.png?v=0.5.3"); }
   .placement-card--codex { top: 6%; left: 4%; }
   .placement-card--claude { right: 4%; bottom: 6%; background-position-x: center; }
   .placement-card--antigravity { top: 20%; right: 10%; background-position-x: right; }
-  .placement-controls {
-    position: absolute;
-    left: 4%;
-    bottom: 3%;
-    width: 17.47%;
-    aspect-ratio: 106 / 168;
-    background: url("assets/quota-controls-zh.png?v=0.5.2") center / contain no-repeat;
+  .placement-card--codex { border: 0; padding: 0; cursor: pointer; border-radius: 12%; }
+  .placement-card--codex[aria-pressed="true"] {
+    background: url("assets/quota-controls-zh.png?v=0.5.3") center 13% / 94.44% auto no-repeat;
   }
-  [data-lang="en"] .placement-controls { background-image: url("assets/quota-controls-en.png?v=0.5.2"); }
+  [data-lang="en"] .placement-card--codex[aria-pressed="true"] { background-image: url("assets/quota-controls-en.png?v=0.5.3"); }
+  .bubble-reading:not([hidden]) {
+    pointer-events: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: 47%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #090a0d;
+    font: 700 8.5px/1 -apple-system, sans-serif;
+  }
   .placement-bubble {
     position: absolute;
     left: 2px;
@@ -397,11 +407,44 @@
   summary::marker { color: var(--accent); }
   details p { color: var(--muted); padding: 0 0 1.1rem; }
 
-  footer { border-top: 1px solid var(--line); background: var(--bg-soft); }
-  .footer-grid { display: grid; grid-template-columns: 1fr auto; gap: 2rem; padding-block: 3.5rem; }
-  .footer-copy { color: var(--muted); font-size: 0.84rem; max-width: 48rem; }
-  .footer-links { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.7rem 1.2rem; }
-  .footer-links a { color: var(--muted); font-size: 0.84rem; }
+  footer { background: #000; color: #fff; }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas: "brand guide releases contact" "credit guide releases contact";
+    gap: 2.5rem clamp(1.5rem, 4vw, 4.5rem);
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .footer-brand { grid-area: brand; }
+  .footer-wordmark { display: flex; align-items: center; gap: 0.65rem; font-size: clamp(1.26rem, 1.8vw, 1.55rem); line-height: 1.2; }
+  .footer-wordmark img { width: 2.15rem; height: 2.15rem; flex: none; }
+  .footer-copy { max-width: 40ch; margin-top: 1rem; color: #bdbdbd; font-size: 0.92rem; text-wrap: balance; }
+  .footer-guide { grid-area: guide; }
+  .footer-releases { grid-area: releases; }
+  .footer-contact { grid-area: contact; }
+  .footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; min-width: 0; }
+  .footer-column h2 { margin-bottom: 0.6rem; font-size: 1rem; line-height: 1.4; letter-spacing: normal; }
+  .footer-column a { display: inline-block; padding-block: 0.23rem; color: #ccc; font-size: 0.91rem; text-decoration: none; }
+  .footer-column a:hover, .footer-credit a:hover { color: #fff; text-decoration: underline; }
+  footer a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 2px; }
+  .footer-email { overflow-wrap: anywhere; }
+  .footer-credit { grid-area: credit; align-self: end; margin: 0; color: #aaa; font-size: 0.82rem; }
+  .footer-credit > span { white-space: nowrap; }
+  .footer-credit a { color: #eee; }
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr 1.2fr;
+      grid-template-areas: "brand brand brand" "guide releases contact" "credit credit credit";
+      gap: 1.8rem 1.25rem;
+    }
+    .footer-copy { max-width: 52ch; }
+  }
+  @media (max-width: 600px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas: "brand brand" "guide releases" "contact contact" "credit credit";
+    }
+  }
 
   @media (max-width: 940px) {
     .nav-links { display: none; }
@@ -416,7 +459,7 @@
     .product-name { display: block; }
     .theme-button span { display: none !important; }
     .hero-copy h1 { font-size: clamp(1.9rem, 9.1vw, 2.35rem); }
-    .privacy-grid, .install-grid, .footer-grid { grid-template-columns: 1fr; }
+    .privacy-grid, .install-grid { grid-template-columns: 1fr; }
     .feature { border-radius: var(--radius); }
     .shot-stage { border-radius: var(--radius); }
     .term pre { font-size: 0.72rem; }
@@ -464,11 +507,11 @@
           <span lang="en">Check your quota <strong>before the next task</strong></span>
         </h1>
         <p class="hero-lede">
-          <span lang="zh-Hant">在 Mac 桌面查看剩餘額度與重置時間，三張卡片都能單獨移動。<br>支援 Codex、Claude 和 <span class="service-name">Google Antigravity</span>。</span>
-          <span lang="en">See your remaining quota and reset times on three Mac desktop cards you can move independently.<br>Works with Codex, Claude and <span class="service-name">Google Antigravity</span>.</span>
+          <span lang="zh-Hant">在 Mac 桌面查看剩餘額度，三張卡片都能單獨移動。<br>支援 Codex、Claude 和 <span class="service-name">Google Antigravity</span>。</span>
+          <span lang="en">See your remaining quota on three Mac desktop cards you can move independently.<br>Works with Codex, Claude and <span class="service-name">Google Antigravity</span>.</span>
         </p>
         <div class="actions">
-          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.2/AgentUsageWidget-0.5.2-arm64.dmg">
+          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.3/AgentUsageWidget-0.5.3-arm64.dmg">
             <span lang="zh-Hant">免費下載 Mac 版</span><span lang="en">Download free for Mac</span>
           </a>
           <a href="#install"><span lang="zh-Hant">查看安裝方式</span><span lang="en">Installation options</span></a>
@@ -482,8 +525,8 @@
 
       <figure class="hero-shot">
         <div class="shot-stage">
-          <img lang="zh-Hant" src="assets/quota-cards-zh.png?v=0.5.2" width="1072" height="352" alt="每週剩餘額度依序為 Codex 76%、Claude 71%、Antigravity 86%">
-          <img lang="en" src="assets/quota-cards-en.png?v=0.5.2" width="1072" height="352" alt="Weekly quota remaining: Codex 76%, Claude 71% and Antigravity 86%.">
+          <img lang="zh-Hant" src="assets/quota-cards-zh.png?v=0.5.3" width="880" height="288" alt="每週剩餘額度依序為 Codex 76%、Claude 71%、Antigravity 86%">
+          <img lang="en" src="assets/quota-cards-en.png?v=0.5.3" width="880" height="288" alt="Weekly quota remaining: Codex 76%, Claude 71% and Antigravity 86%.">
         </div>
         <figcaption class="shot-caption">
           <span class="quota-warning" lang="zh-Hant"><span>剩餘額度低於 20% 時，</span><wbr><span>圓環出現警示色</span></span>
@@ -505,25 +548,25 @@
         <article class="feature">
           <div class="feature-copy">
             <h3><span lang="zh-Hant">三張卡片分開擺，一鍵收成一顆泡泡</span><span lang="en">Arrange three cards or fold them into one bubble</span></h3>
-            <p><span lang="zh-Hant">第一次開啟時，三張卡片會並排在主螢幕左上角。按住卡片，就能把它拖到桌面另一處或另一台螢幕。下方有一張較窄的控制卡片。按「收合」，桌面卡片就會一起收成一顆圓形泡泡。</span><span lang="en">The cards start at the top left of your main display. Drag each one to any spot, even on another monitor. A narrow control card sits below the rings. Click Collapse to fold the cards into one round bubble.</span></p>
-            <p><span lang="zh-Hant">第一次收合時，螢幕左側會出現官網的三色圖示。按住泡泡就能拖到桌面另一處或另一台螢幕，下次收合或重開都會記住位置。游標停留可看三個服務的餘額和重置時間，點一下就能展開原來的三張卡片。</span><span lang="en">The first time you fold the cards, the site’s three-color gauge appears on the left. Drag the bubble anywhere on your desktop or to another monitor. It remembers its spot the next time you fold the cards or reopen the widget. Hover for each quota and reset time, or click to restore all three cards.</span></p>
-            <p><span lang="zh-Hant">用鍵盤或 VoiceOver 操作時，可以在「設定」的「桌面卡片位置」替圓環、控制卡片或泡泡選擇螢幕與位置，也能收合或展開三張卡片。只剩泡泡時，從 Spotlight 再次打開小工具就能回到設定。</span><span lang="en">With a keyboard or VoiceOver, use Desktop card positions in Settings to position a ring, the control card or the bubble, or to fold and expand the cards. To get back to Settings while folded, reopen the widget from Spotlight.</span></p>
+            <p><span lang="zh-Hant">第一次開啟時，三張卡片會並排在主螢幕左上角。按住卡片，就能把它拖到桌面另一處或另一台螢幕。點一下任一卡片，圓環會換成操作按鈕。選「收合」，三張卡片就會一起收成一顆圓形泡泡。</span><span lang="en">The cards start at the top left of your main display. Drag each one to any spot, even on another monitor. Click any ring to reveal its controls. Choose Fold to turn all three cards into one round bubble.</span></p>
+            <p><span lang="zh-Hant">第一次收合時，螢幕左側會出現官網的三色圖示。按住泡泡就能拖到桌面另一處或另一台螢幕，下次收合或重開都會記住位置。把游標移到白、橘或藍色色段，泡泡中央會分別顯示 Codex、Claude 或 Antigravity 的每週剩餘百分比。移開就恢復圖示，點一下才會展開卡片。</span><span lang="en">The first time you fold the cards, the site’s three-color gauge appears on the left. Drag the bubble anywhere on your desktop or to another monitor. It remembers its spot the next time you fold the cards or reopen the widget. Hover over white for Codex, orange for Claude or blue for Antigravity. The bubble shows that service’s weekly percentage in its center. Move away to restore the icon, or click to expand.</span></p>
+            <p><span lang="zh-Hant">用鍵盤或 VoiceOver 操作時，可以在「設定」的「桌面卡片位置」替卡片或泡泡選擇螢幕與位置，也能收合或展開三張卡片。只剩泡泡時，從 Spotlight 再次打開小工具就能回到設定。</span><span lang="en">With a keyboard or VoiceOver, use Desktop card positions in Settings to position a card or the bubble, or to fold and expand the cards. To get back to Settings while folded, reopen the widget from Spotlight.</span></p>
             <p><span lang="zh-Hant">切回編輯器時，卡片會留在視窗後面。Dock 和選單列都不會多一個圖示。</span><span lang="en">When you return to your editor, the cards stay behind its window. They take up no space in the Dock or menu bar.</span></p>
           </div>
           <div class="placement-demo">
             <div class="placement-example" id="desktop-example">
               <figure>
                 <div class="placement-screen">
-                  <span class="placement-controls when-open" aria-hidden="true"></span>
-                  <span class="placement-card placement-card--codex" aria-hidden="true"></span>
+                  <button type="button" class="placement-card placement-card--codex" aria-label="預覽 Codex 卡片操作" aria-pressed="false"></button>
                   <span class="placement-card placement-card--claude" aria-hidden="true"></span>
                   <button class="placement-destination when-folded" type="button"></button>
                   <button class="placement-bubble when-folded" type="button" aria-controls="desktop-example" aria-expanded="false" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown">
-                    <img lang="zh-Hant" src="assets/quota-bubble.png?v=0.5.2" draggable="false" width="120" height="120" alt="展開三張範例卡片">
-                    <img lang="en" src="assets/quota-bubble.png?v=0.5.2" draggable="false" width="120" height="120" alt="Expand the three sample cards">
+                    <img lang="zh-Hant" src="assets/quota-bubble.png?v=0.5.3" draggable="false" width="120" height="120" alt="展開三張範例卡片">
+                    <img lang="en" src="assets/quota-bubble.png?v=0.5.3" draggable="false" width="120" height="120" alt="Expand the three sample cards">
+                    <span class="bubble-reading" aria-hidden="true" hidden></span>
                   </button>
                 </div>
-                <figcaption class="shot-caption"><span class="when-open"><span lang="zh-Hant">主螢幕左上是 Codex，控制卡片在它下方，右下是 Claude</span><span lang="en">Main display with controls below Codex and Claude at the bottom right</span></span><span class="when-folded"><span lang="zh-Hant">按住泡泡拖曳，點一下展開</span><span lang="en">Drag the bubble to move it. Click to expand.</span></span></figcaption>
+                <figcaption class="shot-caption"><span class="when-open"><span lang="zh-Hant">點左上角的 Codex 可預覽卡片操作，右下角是 Claude</span><span lang="en">Click Codex at the top left to preview its controls. Claude is at the bottom right.</span></span><span class="when-folded"><span lang="zh-Hant">按住泡泡拖曳，點一下展開</span><span lang="en">Drag the bubble to move it. Click to expand.</span></span></figcaption>
               </figure>
               <figure>
                 <div class="placement-screen">
@@ -543,8 +586,8 @@
         <article class="feature feature--flip">
           <div class="feature-copy">
             <h3><span lang="zh-Hant">5 小時與每週額度分開查看</span><span lang="en">View five-hour and weekly quotas separately</span></h3>
-            <p><span lang="zh-Hant">三張圓環預設顯示每週餘額。點控制卡片上的「5 小時可用」就能一起切換，重開後也會記住選擇。點任一圓環可看該服務的額度明細。Antigravity 依模型群組列出額度，每組先顯示 5 小時，再顯示每週。</span><span lang="en">All three rings start on weekly quota. Select 5-hour quota on the control card to switch them together. Your choice carries over after relaunch. Click any ring to see that service’s quota details. Antigravity lists the five-hour limit above the weekly limit for each model group.</span></p>
-            <p><span lang="zh-Hant">額度每 60 秒更新一次，收合時也會更新。按控制卡片上的「重新整理」，或在泡泡上按右鍵選「立即刷新」，就能立即更新三個服務的額度。</span><span lang="en">Quota updates every 60 seconds, even while the cards are folded. To update all three services now, click Refresh on the control card, or right-click the bubble and choose “Refresh now”.</span></p>
+            <p><span lang="zh-Hant">三張圓環預設顯示每週餘額。點任一卡片，選「5 小時」就能一起切換，重開後也會記住選擇。想查重置時間，點開卡片後選「額度明細」。Antigravity 依模型群組列出額度，每組先顯示 5 小時，再顯示每週。</span><span lang="en">All three rings start on weekly quota. Click any card and select 5 hours to switch them together. Your choice carries over after relaunch. To check reset times, open the card and choose Quota details. Antigravity lists the five-hour limit above the weekly limit for each model group.</span></p>
+            <p><span lang="zh-Hant">額度每 60 秒更新一次，收合時也會更新。點開任一卡片後選「重新整理」，或在泡泡上按右鍵選「立即刷新」，就能立即更新三個服務的額度。從卡片重新整理時，成功後會回到圓環，失敗可直接按「重試」。</span><span lang="en">Quota updates every 60 seconds, even while the cards are folded. To update all three services now, open any card and choose Refresh, or right-click the bubble and choose “Refresh now”. When you refresh from a card, its ring returns when the update finishes. If it fails, choose Retry.</span></p>
             <p><span lang="zh-Hant">想安排這週的工作，可以打開「配速」。選擇 Codex、Claude 或 Antigravity，就能查看本週的使用進度。Antigravity 還能切換模型群組，各組會從首次取得官方讀值起累積紀錄。</span><span lang="en">Open Pacing to plan the rest of your week. Choose Codex, Claude or Antigravity to see weekly progress. For Antigravity, select a model group. Its history starts with the first official reading.</span></p>
           </div>
           <div class="feature-art">
@@ -560,8 +603,8 @@
             <p><span lang="zh-Hant">在 Claude Code 的紀錄裡，還能比較主線對話和平行子任務各占多少活動量，也能看到哪些工具回傳的文字最多。圖中的讀檔工具 <code>Read</code> 排名第一，占所有工具回傳字元數的 46%。</span><span lang="en">For Claude Code, you can also compare activity in the main conversation and its parallel subagents, and see which tools returned the most text. In the example, <code>Read</code> ranks first with 46% of all characters returned by tools.</span></p>
           </div>
           <div class="feature-art activity-shot" tabindex="0" role="region" aria-labelledby="activity-title">
-            <img lang="zh-Hant" src="assets/activity-zh.png?v=0.5.2" width="1440" height="3340" alt="範例中，sample-app 占 Claude Code 活動的 42%、Codex 活動的 51%。Claude Code 的主線對話占 55%，平行子任務占 45%。">
-            <img lang="en" src="assets/activity-en.png?v=0.5.2" width="1440" height="3340" alt="In the example, sample-app accounts for 42% of Claude Code activity and 51% of Codex activity. Claude Code activity is split 55% in the main conversation and 45% in parallel subagents.">
+            <img lang="zh-Hant" src="assets/activity-zh.png?v=0.5.3" width="1440" height="3340" alt="範例中，sample-app 占 Claude Code 活動的 42%、Codex 活動的 51%。Claude Code 的主線對話占 55%，平行子任務占 45%。">
+            <img lang="en" src="assets/activity-en.png?v=0.5.3" width="1440" height="3340" alt="In the example, sample-app accounts for 42% of Claude Code activity and 51% of Codex activity. Claude Code activity is split 55% in the main conversation and 45% in parallel subagents.">
           </div>
         </article>
 
@@ -630,24 +673,24 @@ Resets in about 3d 8h</pre>
       <div class="install-grid">
         <article class="installer installer--primary">
           <div class="stack stack--tight">
-            <span class="installer-meta">DMG · 0.5.2</span>
+            <span class="installer-meta">DMG · 0.5.3</span>
             <h3><span lang="zh-Hant">手動安裝</span><span lang="en">Drag to Applications</span></h3>
             <p><span lang="zh-Hant">將 App 拖到「應用程式」並開啟。之後可以在「設定」開啟「開機自動啟動」，或加入對話用的額度查詢指令。</span><span lang="en">Drag the app to Applications and open it. You can turn on Launch at login or add the chat command later in Settings.</span></p>
           </div>
-          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.2/AgentUsageWidget-0.5.2-arm64.dmg"><span lang="zh-Hant">下載 DMG</span><span lang="en">Download DMG</span></a>
+          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.3/AgentUsageWidget-0.5.3-arm64.dmg"><span lang="zh-Hant">下載 DMG</span><span lang="en">Download DMG</span></a>
         </article>
         <article class="installer">
           <div class="stack stack--tight">
-            <span class="installer-meta">PKG · 0.5.2</span>
+            <span class="installer-meta">PKG · 0.5.3</span>
             <h3><span lang="zh-Hant">安裝時一併設定自動啟動</span><span lang="en">Set up launch at login</span></h3>
             <p><span lang="zh-Hant">安裝程式會讓小工具在登入 Mac 時啟動，並替已安裝的 Claude Code 或 Codex 加入額度查詢指令。</span><span lang="en">The installer starts the widget at login and adds the quota command to Claude Code or Codex if they’re installed.</span></p>
           </div>
-          <a class="button" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.2/AgentUsageWidget-0.5.2-arm64.pkg"><span lang="zh-Hant">下載 PKG</span><span lang="en">Download PKG</span></a>
+          <a class="button" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.3/AgentUsageWidget-0.5.3-arm64.pkg"><span lang="zh-Hant">下載 PKG</span><span lang="en">Download PKG</span></a>
         </article>
       </div>
       <aside class="gatekeeper">
         <h3><span lang="zh-Hant">兩種安裝檔都已通過 Apple 公證</span><span lang="en">Both installers are signed and notarized</span></h3>
-        <p><span lang="zh-Hant">DMG 與 PKG 都有 Developer ID 簽章。若 macOS 顯示檔案損毀或無法驗證，請重新下載，並核對<a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.2">版本頁上的 SHA-256 校驗碼</a>。</span><span lang="en">The DMG and PKG both carry a Developer ID signature. If macOS reports a damaged or unverifiable file, download a fresh copy and check the <a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.2">SHA-256 checksum on the release page</a>.</span></p>
+        <p><span lang="zh-Hant">DMG 與 PKG 都有 Developer ID 簽章。若 macOS 顯示檔案損毀或無法驗證，請重新下載，並核對<a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.3">版本頁上的 SHA-256 校驗碼</a>。</span><span lang="en">The DMG and PKG both carry a Developer ID signature. If macOS reports a damaged or unverifiable file, download a fresh copy and check the <a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.3">SHA-256 checksum on the release page</a>.</span></p>
       </aside>
     </div>
   </section>
@@ -664,7 +707,7 @@ Resets in about 3d 8h</pre>
         </details>
         <details>
           <summary><span lang="zh-Hant">卡片顯示「快取」或「過期」</span><span lang="en">A card shows a cached or stale reading</span></summary>
-          <p><span lang="zh-Hant">「即時」表示小工具剛從服務取得數字。「快取」和「過期」表示畫面沿用先前的讀值。點卡片查看來源與更新時間，再按重新整理。若仍讀不到額度，請確認該服務的登入狀態。</span><span lang="en">Live means the widget received a fresh reading from the service. Cached and stale readings come from an earlier check. Click the card to see the source and update time, then refresh. If there’s still no reading, check that you’re signed in to the service.</span></p>
+          <p><span lang="zh-Hant">「即時」表示小工具剛從服務取得數字。「快取」和「過期」表示畫面沿用先前的讀值。點開卡片選「額度明細」可查看來源與更新時間，再按重新整理。若仍讀不到額度，請確認該服務的登入狀態。</span><span lang="en">Live means the widget received a fresh reading from the service. Cached and stale readings come from an earlier check. Open the card and choose Quota details to see the source and update time, then refresh. If there’s still no reading, check that you’re signed in to the service.</span></p>
         </details>
         <details>
           <summary><span lang="zh-Hant">Antigravity 卡片和 App 的數字不同</span><span lang="en">The Antigravity card and app show different numbers</span></summary>
@@ -683,16 +726,36 @@ Resets in about 3d 8h</pre>
   </section>
 </main>
 
-<footer>
+<footer id="footer">
   <div class="wrap footer-grid">
-    <div class="stack stack--tight"><strong>Agent Usage Widget 0.5.2</strong><p class="footer-copy"><span lang="zh-Hant">獨立開發的 Mac 小工具，與 OpenAI、Anthropic、Google 或 GitHub 均無隸屬關係。</span><span lang="en">Independently developed for Mac. Unaffiliated with OpenAI, Anthropic, Google or GitHub.</span></p></div>
-    <div class="footer-links"><a href="#features"><span lang="zh-Hant">功能</span><span lang="en">Features</span></a><a href="#privacy"><span lang="zh-Hant">隱私</span><span lang="en">Privacy</span></a><a href="#install"><span lang="zh-Hant">下載</span><span lang="en">Download</span></a><a href="https://github.com/estellacoding/agent-usage-widget-releases/releases"><span lang="zh-Hant">版本紀錄</span><span lang="en">Releases</span></a></div>
+    <div class="footer-brand">
+      <strong class="footer-wordmark"><img src="assets/favicon.svg" width="36" height="36" alt="">Agent Usage Widget</strong>
+      <p class="footer-copy"><span lang="zh-Hant">獨立開發的 Mac 小工具，與 OpenAI、Anthropic、Google 或 GitHub 均無隸屬關係。</span><span lang="en">Independently developed for Mac. Unaffiliated with OpenAI, Anthropic, Google or GitHub.</span></p>
+    </div>
+    <nav class="footer-column footer-guide" aria-labelledby="footer-guide">
+      <h2 id="footer-guide"><span lang="zh-Hant">使用指南</span><span lang="en">Guide</span></h2>
+      <a href="#features"><span lang="zh-Hant">功能總覽</span><span lang="en">Features</span></a>
+      <a href="#desktop-example"><span lang="zh-Hant">桌面卡片示範</span><span lang="en">Desktop card demo</span></a>
+      <a href="#privacy"><span lang="zh-Hant">隱私說明</span><span lang="en">Privacy</span></a>
+    </nav>
+    <nav class="footer-column footer-releases" aria-labelledby="footer-releases">
+      <h2 id="footer-releases"><span lang="zh-Hant">下載與更新</span><span lang="en">Downloads</span></h2>
+      <a href="#install"><span lang="zh-Hant">下載 macOS 版</span><span lang="en">Download for macOS</span></a>
+      <a href="https://github.com/estellacoding/agent-usage-widget-releases/releases"><span lang="zh-Hant">版本紀錄</span><span lang="en">Release notes</span></a>
+    </nav>
+    <nav class="footer-column footer-contact" aria-labelledby="footer-contact">
+      <h2 id="footer-contact"><span lang="zh-Hant">聯絡資訊</span><span lang="en">Contact</span></h2>
+      <a href="#faq"><span lang="zh-Hant">常見問題</span><span lang="en">FAQ</span></a>
+      <a class="footer-email" href="mailto:stelladai1028@gmail.com"><span lang="zh-Hant">聯絡信箱</span><span lang="en">Email</span><br>stelladai1028@gmail.com</a>
+    </nav>
+    <p class="footer-credit"><span>© <span data-copyright-year>2026</span> <span lang="en-US">All rights reserved.</span></span> <span><span lang="en-US">Powered by</span> <a href="https://estellacoding.github.io/blog/" lang="zh-TW">史戴拉</a></span></p>
   </div>
 </footer>
 
 <script>
   (function () {
     var root = document.documentElement;
+    document.querySelector("[data-copyright-year]").textContent = String(new Date().getFullYear());
     var title = document.querySelector("title");
     var chineseTitle = title.textContent;
     var languageButtons = document.querySelectorAll("[data-set-lang]");
@@ -700,6 +763,8 @@ Resets in about 3d 8h</pre>
     var desktopExample = document.getElementById("desktop-example");
     var demoToggle = document.querySelector("[data-demo-toggle]");
     var demoBubble = desktopExample.querySelector(".placement-bubble");
+    var demoCard = desktopExample.querySelector(".placement-card--codex");
+    var reading = demoBubble.querySelector(".bubble-reading");
     var screens = Array.from(desktopExample.querySelectorAll(".placement-screen"));
     var bubbleSpot = { screen: screens[0], x: 0, y: 0.5 };
     var drag = null;
@@ -729,7 +794,14 @@ Resets in about 3d 8h</pre>
         }
       });
     });
+    demoCard.addEventListener("click", function () {
+      demoCard.setAttribute("aria-pressed", String(demoCard.getAttribute("aria-pressed") !== "true"));
+    });
+    demoCard.addEventListener("pointerleave", function () { demoCard.setAttribute("aria-pressed", "false"); });
+    demoCard.addEventListener("blur", function () { demoCard.setAttribute("aria-pressed", "false"); });
     function showFoldedExample(folded) {
+      reading.hidden = true;
+      demoCard.setAttribute("aria-pressed", "false");
       if (drag) cancelDrag();
       desktopExample.toggleAttribute("data-folded", folded);
       demoToggle.setAttribute("aria-expanded", String(!folded));
@@ -745,14 +817,33 @@ Resets in about 3d 8h</pre>
     });
     demoBubble.addEventListener("pointerdown", function (event) {
       if (!event.isPrimary || event.button !== 0) return;
+      reading.hidden = true;
       var rect = demoBubble.getBoundingClientRect();
       drag = { id: event.pointerId, startX: event.clientX, startY: event.clientY,
         grabX: event.clientX - rect.left, grabY: event.clientY - rect.top, moved: false };
       suppressClick = false;
       demoBubble.setPointerCapture(event.pointerId);
     });
+    // Match the three round-capped strokes of the cropped favicon, frontmost stroke first.
+    var arcs = [[0, "86%", "#537fc4"], [90, "71%", "#de7356"], [180, "76%", "#fff"]];
+    function showWeeklyAt(event) {
+      var box = demoBubble.getBoundingClientRect();
+      var scale = 56 * 60 / 58;
+      var x = ((event.clientX - box.left) / box.width - 0.5) * scale;
+      var y = (0.5 - (event.clientY - box.top) / box.height) * scale;
+      var angle = Math.atan2(y, x) * 180 / Math.PI;
+      var arc = arcs.find(function (item) {
+        var offset = (angle - item[0] + 540) % 360 - 180;
+        var nearest = (item[0] + Math.max(-45, Math.min(45, offset))) * Math.PI / 180;
+        return Math.hypot(x - 18 * Math.cos(nearest), y - 18 * Math.sin(nearest)) <= 4;
+      });
+      reading.hidden = !arc;
+      if (arc) { reading.textContent = arc[1]; reading.style.color = arc[2]; }
+    }
+    demoBubble.addEventListener("pointerleave", function () { reading.hidden = true; });
     demoBubble.addEventListener("pointermove", function (event) {
-      if (!drag || event.pointerId !== drag.id) return;
+      if (!drag) { if (event.pointerType !== "touch") showWeeklyAt(event); return; }
+      if (event.pointerId !== drag.id) return;
       if (!drag.moved && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 4) return;
       drag.moved = true;
       var area = desktopExample.getBoundingClientRect();
@@ -809,6 +900,8 @@ Resets in about 3d 8h</pre>
       root.lang = lang === "zh" ? "zh-Hant" : "en";
       document.title = lang === "zh" ? chineseTitle : title.dataset.en;
       themeButton.setAttribute("aria-label", lang === "zh" ? "深色外觀" : "Dark theme");
+      demoCard.setAttribute("aria-label", lang === "zh" ? "預覽 Codex 卡片操作" : "Preview Codex card controls");
+      demoBubble.setAttribute("aria-description", lang === "zh" ? "每週額度範例：Codex 76%、Claude 71%、Antigravity 86%。" : "Sample weekly quota: Codex 76%, Claude 71%, Antigravity 86%.");
       var destinations = lang === "zh" ? ["在主螢幕擺放泡泡", "在外接螢幕擺放泡泡"]
                                        : ["Place the bubble on the main display", "Place the bubble on the external display"];
       screens.forEach(function (screen, index) {
