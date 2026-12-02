@@ -316,6 +316,30 @@
   .placement-example[data-folded] .placement-card { display: none; }
   [data-demo-toggle][aria-expanded="true"] .when-folded,
   [data-demo-toggle][aria-expanded="false"] .when-open { display: none; }
+  .bubble-example { display: grid; justify-items: center; gap: 1rem; margin: 0; }
+  .bubble-example [hidden] { display: none; }
+  .bubble-example figure { margin: 0; }
+  .bubble-icon { position: relative; width: 88px; height: 88px; padding: 0; border: 0; border-radius: 24%; background: transparent; cursor: pointer; }
+  .bubble-icon img { display: block; width: 100%; height: 100%; }
+  .bubble-value {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 42%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+    background: var(--bubble-center); font: 650 13px/1 var(--sans); font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+  .bubble-keys { display: flex; justify-content: center; gap: 0.4rem; flex-wrap: wrap; }
+  .bubble-keys button {
+    min-height: 44px; padding: 0.45rem 0.65rem; border: 1px solid var(--line-strong);
+    border-radius: 0.6rem; color: var(--ink); background: var(--surface); cursor: pointer; font: inherit; font-size: 0.86rem;
+  }
+  .bubble-keys button::before {
+    content: ""; display: inline-block; width: 0.65rem; height: 0.65rem; margin-inline-end: 0.35rem;
+    border: 1px solid var(--quiet); border-radius: 50%; background: var(--swatch);
+  }
+  .bubble-keys button[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .bubble-cards { display: grid; gap: 0.75rem; justify-items: center; width: 100%; }
+  .bubble-cards img { max-width: 100%; width: 26rem; height: auto; }
+  .bubble-example .shot-caption { margin: 0; }
   .term {
     padding: clamp(1.1rem, 2.5vw, 1.6rem);
     border: 1px solid var(--line);
@@ -337,8 +361,7 @@
   .privacy-card { padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
   .privacy-card h3 { margin-bottom: 1.2rem; }
   .privacy-list { margin: 0; padding-inline-start: 1.2rem; color: var(--muted); }
-  .privacy-list li + li, .privacy-card p + p { margin-top: 0.8rem; }
-  .privacy-card p { color: var(--muted); }
+  .privacy-list li + li { margin-top: 0.8rem; }
 
   .install-grid {
     display: grid;
@@ -476,8 +499,8 @@
           <span lang="en">Check your quota <strong>before the next task</strong></span>
         </h1>
         <p class="hero-lede">
-          <span lang="zh-Hant">在 Mac 桌面查看剩餘額度，三張卡片都能單獨移動。<br>支援 Codex、Claude 和 <span class="service-name">Google Antigravity</span>。</span>
-          <span lang="en">See your remaining quota on three Mac desktop cards you can move independently.<br>Works with Codex, Claude and <span class="service-name">Google Antigravity</span>.</span>
+          <span lang="zh-Hant">在 Mac 桌面查看剩餘額度，每張卡片都能單獨移動。<br>支援 Codex、Claude 和 <span class="service-name">Google Antigravity</span>。</span>
+          <span lang="en">See your remaining quota on your Mac desktop. Move each card independently.<br>Works with Codex, Claude and <span class="service-name">Google Antigravity</span>.</span>
         </p>
         <div class="actions">
           <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.3/AgentUsageWidget-0.5.3-arm64.dmg">
@@ -516,9 +539,9 @@
       <div class="features">
         <article class="feature">
           <div class="feature-copy">
-            <h3><span lang="zh-Hant">三張卡片分開擺，一鍵收成一顆泡泡</span><span lang="en">Arrange three cards or fold them into one bubble</span></h3>
+            <h3><span lang="zh-Hant">每張卡片可分開放置，也能收合成小泡泡，需要時再展開</span><span lang="en">Place each card separately, or collapse them into a bubble until you need them</span></h3>
             <p><span lang="zh-Hant">第一次開啟時，三張卡片會並排在主螢幕左上角。按住卡片，就能把它拖到桌面另一處或另一台螢幕。點一下任一卡片，圓環會換成操作按鈕。選「收合」，三張卡片就會一起收成一顆圓形泡泡。</span><span lang="en">The cards start at the top left of your main display. Drag each one to any spot, even on another monitor. Click any ring to reveal its controls. Choose Fold to turn all three cards into one round bubble.</span></p>
-            <p><span lang="zh-Hant">第一次收合時，螢幕左側會出現官網的三色圖示。按住泡泡就能拖到桌面另一處或另一台螢幕，下次收合或重開都會記住位置。把游標移到白、橘或藍色色段，泡泡中央會分別顯示 Codex、Claude 或 Antigravity 的每週剩餘百分比。移開就恢復圖示，點一下才會展開卡片。</span><span lang="en">The first time you fold the cards, the site’s three-color gauge appears on the left. Drag the bubble anywhere on your desktop or to another monitor. It remembers its spot the next time you fold the cards or reopen the widget. Hover over white for Codex, orange for Claude or blue for Antigravity. The bubble shows that service’s weekly percentage in its center. Move away to restore the icon, or click to expand.</span></p>
+            <p><span lang="zh-Hant">第一次收合時，螢幕左側會出現官網的三色圖示。按住泡泡就能拖到桌面另一處或另一台螢幕，下次收合或重開都會記住位置。</span><span lang="en">The first time you fold the cards, the site’s three-color gauge appears on the left. Drag the bubble anywhere on your desktop or to another monitor. It remembers its spot the next time you fold the cards or reopen the widget.</span></p>
             <p><span lang="zh-Hant">用鍵盤或 VoiceOver 操作時，可以在「設定」的「桌面卡片位置」替卡片或泡泡選擇螢幕與位置，也能收合或展開三張卡片。只剩泡泡時，從 Spotlight 再次打開小工具就能回到設定。</span><span lang="en">With a keyboard or VoiceOver, use Desktop card positions in Settings to position a card or the bubble, or to fold and expand the cards. To get back to Settings while folded, reopen the widget from Spotlight.</span></p>
             <p><span lang="zh-Hant">切回編輯器時，卡片會留在視窗後面。Dock 和選單列都不會多一個圖示。</span><span lang="en">When you return to your editor, the cards stay behind its window. They take up no space in the Dock or menu bar.</span></p>
           </div>
@@ -551,6 +574,31 @@
             </button>
           </div>
         </article>
+
+        <section class="feature feature--flip" id="bubble-quota" aria-labelledby="bubble-heading">
+          <div class="feature-copy">
+            <h3 id="bubble-heading"><span lang="zh-Hant">滑過泡泡，查看每週剩餘額度</span><span lang="en">Hover over the bubble to check weekly quota</span></h3>
+            <p><span lang="zh-Hant">卡片收合後，把滑鼠移到泡泡的一段弧線上，中央就會顯示該服務的每週剩餘百分比。白色是 Codex，橘色是 Claude，藍色是 Antigravity。</span><span lang="en">With the cards collapsed, hover over an arc to see that service’s weekly quota remaining. White is Codex, orange is Claude, and blue is Antigravity.</span></p>
+            <p><span lang="zh-Hant">移開滑鼠，泡泡就會回到原本的圖示。點一下泡泡，即可展開全部卡片。</span><span lang="en">Move the pointer away to bring back the icon. Click anywhere on the bubble to expand all three cards.</span></p>
+          </div>
+          <figure class="bubble-example">
+            <button class="bubble-icon" type="button" aria-controls="bubble-sample-cards" aria-expanded="false" aria-label="展開範例卡片">
+              <img src="assets/quota-bubble.png?v=0.5.3" width="120" height="120" alt="">
+              <span class="bubble-value" hidden aria-hidden="true"></span>
+            </button>
+            <div class="bubble-keys" role="group" aria-label="選擇服務，預覽每週餘額">
+              <button type="button" aria-pressed="false" data-provider="codex" data-quota="76%" style="--swatch:var(--icon-codex)">Codex</button>
+              <button type="button" aria-pressed="false" data-provider="claude" data-quota="71%" style="--swatch:var(--icon-claude)">Claude</button>
+              <button type="button" aria-pressed="false" data-provider="antigravity" data-quota="86%" style="--swatch:var(--icon-antigravity)">Antigravity</button>
+            </div>
+            <div class="bubble-cards" id="bubble-sample-cards" hidden>
+              <img lang="zh-Hant" src="assets/quota-cards-zh.png?v=0.5.3" width="864" height="288" alt="每週可用額度範例，Codex 76%、Claude 71%、Antigravity 86%">
+              <img lang="en" src="assets/quota-cards-en.png?v=0.5.3" width="864" height="288" alt="Sample weekly quota remaining: Codex 76%, Claude 71%, Antigravity 86%">
+              <button class="button" type="button" data-bubble-collapse><span lang="zh-Hant">收合範例卡片</span><span lang="en">Collapse sample cards</span></button>
+            </div>
+            <figcaption class="shot-caption"><span lang="zh-Hant">範例數值。也可以點選服務名稱查看。</span><span lang="en">Sample readings. You can also select a service by name.</span></figcaption>
+          </figure>
+        </section>
 
         <article class="feature feature--flip">
           <div class="feature-copy">
@@ -626,8 +674,11 @@ Resets in about 3d 8h</pre>
         </article>
         <article class="privacy-card">
           <h3><span lang="zh-Hant">儲存在 Mac 上的資料</span><span lang="en">What the widget stores</span></h3>
-          <p><span lang="zh-Hant">小工具在本機記下額度、重置時間和最後更新時間。登入憑證不會寫入快取。</span><span lang="en">The local cache holds quota readings, reset times and the time of the last update. It never stores sign-in credentials.</span></p>
-          <p><span lang="zh-Hant">活動分析也在這台 Mac 上執行。小工具沒有自己的伺服器，不會上傳對話、程式碼或專案名稱，也不傳送使用統計。</span><span lang="en">Activity analysis runs on this Mac. The widget has no server of its own, collects no telemetry and never uploads conversations, code or project names.</span></p>
+          <ul class="privacy-list">
+            <li><span lang="zh-Hant">本機快取保存額度、重置時間和最後更新時間，登入憑證不會寫入快取</span><span lang="en">The local cache holds quota readings, reset times and the last update time. It never stores sign-in credentials</span></li>
+            <li><span lang="zh-Hant">活動分析在這台 Mac 上執行，對話、程式碼與專案名稱都留在本機</span><span lang="en">Activity analysis runs on this Mac. Your conversations, code and project names stay on the device</span></li>
+            <li><span lang="zh-Hant">小工具沒有自己的伺服器，也不傳送使用統計</span><span lang="en">The widget has no server of its own and collects no usage statistics</span></li>
+          </ul>
         </article>
       </div>
     </div>
@@ -699,7 +750,7 @@ Resets in about 3d 8h</pre>
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <strong class="footer-wordmark"><img src="assets/favicon.svg" width="36" height="36" alt="">Agent Usage Widget</strong>
-      <p class="footer-copy"><span lang="zh-Hant">獨立開發的 Mac 小工具，與 OpenAI、Anthropic、Google 或 GitHub 均無隸屬關係。</span><span lang="en">Independently developed for Mac. Unaffiliated with OpenAI, Anthropic, Google or GitHub.</span></p>
+      <p class="footer-copy"><span lang="zh-Hant">在 Mac 桌面查看 Codex、Claude 和 Google Antigravity 還剩多少額度、何時重置。</span><span lang="en">See how much Codex, Claude and Google Antigravity quota you have left and when it resets, right from your Mac desktop.</span></p>
     </div>
     <nav class="footer-column footer-guide" aria-labelledby="footer-guide">
       <h2 id="footer-guide"><span lang="zh-Hant">使用指南</span><span lang="en">Guide</span></h2>
@@ -864,10 +915,62 @@ Resets in about 3d 8h</pre>
       demoBubble.focus();
     });
 
+    var sampleBubble = document.querySelector(".bubble-icon");
+    var sampleValue = sampleBubble.querySelector(".bubble-value");
+    var sampleKeys = document.querySelector(".bubble-keys");
+    var providerKeys = Array.from(sampleKeys.querySelectorAll("button"));
+    var sampleCards = document.getElementById("bubble-sample-cards");
+    var sampleCollapse = sampleCards.querySelector("button");
+    function showWeeklyReading(key) {
+      sampleValue.hidden = !key;
+      if (key) {
+        sampleValue.textContent = key.dataset.quota;
+        sampleValue.style.color = "var(--icon-" + key.dataset.provider + ")";
+      }
+      providerKeys.forEach(function (item) { item.setAttribute("aria-pressed", String(item === key)); });
+    }
+    function arcAt(event) {
+      var rect = sampleBubble.getBoundingClientRect();
+      var x = ((event.clientX - rect.left) / rect.width - 0.5) * (56 * 60 / 58);
+      var y = (0.5 - (event.clientY - rect.top) / rect.height) * (56 * 60 / 58);
+      var angle = Math.atan2(y, x) * 180 / Math.PI;
+      var bearings = [180, 90, 0];
+      for (var i = bearings.length - 1; i >= 0; i--) {
+        var offset = (angle - bearings[i] + 540) % 360 - 180;
+        var nearest = (bearings[i] + Math.max(-45, Math.min(45, offset))) * Math.PI / 180;
+        if (Math.hypot(x - 18 * Math.cos(nearest), y - 18 * Math.sin(nearest)) <= 4) return providerKeys[i];
+      }
+      return null;
+    }
+    sampleBubble.addEventListener("pointermove", function (event) {
+      if (event.pointerType !== "touch") showWeeklyReading(arcAt(event));
+    });
+    sampleBubble.addEventListener("pointerleave", function () { showWeeklyReading(null); });
+    providerKeys.forEach(function (key) {
+      key.addEventListener("click", function () { showWeeklyReading(key); });
+      key.addEventListener("focus", function () { showWeeklyReading(key); });
+      key.addEventListener("blur", function () { showWeeklyReading(null); });
+    });
+    function setSampleExpanded(expanded) {
+      showWeeklyReading(null);
+      sampleBubble.hidden = expanded;
+      sampleKeys.hidden = expanded;
+      sampleCards.hidden = !expanded;
+      sampleBubble.setAttribute("aria-expanded", String(expanded));
+      (expanded ? sampleCollapse : sampleBubble).focus();
+    }
+    sampleBubble.addEventListener("click", function () { setSampleExpanded(true); });
+    sampleCollapse.addEventListener("click", function () { setSampleExpanded(false); });
+
     function applyLanguage(lang) {
       root.dataset.lang = lang;
       root.lang = lang === "zh" ? "zh-Hant" : "en";
       document.title = lang === "zh" ? chineseTitle : title.dataset.en;
+      sampleBubble.setAttribute("aria-label", lang === "zh" ? "展開範例卡片" : "Expand sample cards");
+      sampleKeys.setAttribute("aria-label", lang === "zh" ? "選擇服務，預覽每週餘額" : "Select a service to preview weekly quota");
+      providerKeys.forEach(function (key) {
+        key.setAttribute("aria-label", key.textContent + (lang === "zh" ? " 每週可用 " : " weekly quota remaining ") + key.dataset.quota);
+      });
       themeButton.setAttribute("aria-label", lang === "zh" ? "深色外觀" : "Dark theme");
       demoCard.setAttribute("aria-label", lang === "zh" ? "預覽 Codex 卡片操作" : "Preview Codex card controls");
       demoBubble.setAttribute("aria-description", lang === "zh" ? "每週額度範例：Codex 76%、Claude 71%、Antigravity 86%。" : "Sample weekly quota: Codex 76%, Claude 71%, Antigravity 86%.");
