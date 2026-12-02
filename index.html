@@ -479,7 +479,7 @@
           <span lang="en">See your remaining quota on your Mac desktop. Move each card independently.<br>Works with Codex, Claude and <span class="service-name">Google Antigravity</span>.</span>
         </p>
         <div class="actions">
-          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.8/AgentUsageWidget-0.5.8-arm64.dmg">
+          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.9/AgentUsageWidget-0.5.9-arm64.dmg">
             <span lang="zh-Hant">免費下載 Mac 版</span><span lang="en">Download free for Mac</span>
           </a>
           <a href="#install"><span lang="zh-Hant">查看安裝方式</span><span lang="en">Installation options</span></a>
@@ -674,24 +674,24 @@ Resets in about 3d 8h</pre>
       <div class="install-grid">
         <article class="installer installer--primary">
           <div class="stack stack--tight">
-            <span class="installer-meta">DMG · 0.5.8</span>
+            <span class="installer-meta">DMG · 0.5.9</span>
             <h3><span lang="zh-Hant">手動安裝</span><span lang="en">Drag to Applications</span></h3>
             <p><span lang="zh-Hant">將 App 拖到「應用程式」並開啟。之後可以在「設定」開啟「開機自動啟動」，或加入對話用的額度查詢指令。</span><span lang="en">Drag the app to Applications and open it. You can turn on Launch at login or add the chat command later in Settings.</span></p>
           </div>
-          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.8/AgentUsageWidget-0.5.8-arm64.dmg"><span lang="zh-Hant">下載 DMG</span><span lang="en">Download DMG</span></a>
+          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.9/AgentUsageWidget-0.5.9-arm64.dmg"><span lang="zh-Hant">下載 DMG</span><span lang="en">Download DMG</span></a>
         </article>
         <article class="installer">
           <div class="stack stack--tight">
-            <span class="installer-meta">PKG · 0.5.8</span>
+            <span class="installer-meta">PKG · 0.5.9</span>
             <h3><span lang="zh-Hant">安裝時一併設定自動啟動</span><span lang="en">Set up launch at login</span></h3>
-            <p><span lang="zh-Hant">安裝程式會讓小工具在登入 Mac 時啟動，並替已安裝的 Claude Code、Codex 或 Antigravity CLI（agy）加入額度查詢指令。</span><span lang="en">The installer starts the widget at login and adds the quota skill to any installed Claude Code, Codex or Antigravity CLI (agy) clients.</span></p>
+            <p><span lang="zh-Hant">首次安裝會開啟「開機自動啟動」，並替已安裝的 Claude Code、Codex 或 Antigravity CLI（agy）加入額度查詢指令。若你關閉自動啟動，更新時會保留設定。</span><span lang="en">The first install turns on Launch at login and adds the quota command to your installed Claude Code, Codex or Antigravity CLI (agy) clients. If you turn off Launch at login, updates keep your choice.</span></p>
           </div>
-          <a class="button" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.8/AgentUsageWidget-0.5.8-arm64.pkg"><span lang="zh-Hant">下載 PKG</span><span lang="en">Download PKG</span></a>
+          <a class="button" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.9/AgentUsageWidget-0.5.9-arm64.pkg"><span lang="zh-Hant">下載 PKG</span><span lang="en">Download PKG</span></a>
         </article>
       </div>
       <aside class="gatekeeper">
         <h3><span lang="zh-Hant">兩種安裝檔都已通過 Apple 公證</span><span lang="en">Both installers are signed and notarized</span></h3>
-        <p><span lang="zh-Hant">DMG 與 PKG 都有 Developer ID 簽章。若 macOS 顯示檔案損毀或無法驗證，請重新下載，並核對<a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.8">版本頁上的 SHA-256 校驗碼</a>。</span><span lang="en">The DMG and PKG both carry a Developer ID signature. If macOS reports a damaged or unverifiable file, download a fresh copy and check the <a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.8">SHA-256 checksum on the release page</a>.</span></p>
+        <p><span lang="zh-Hant">DMG 與 PKG 都有 Developer ID 簽章。若 macOS 顯示檔案損毀或無法驗證，請重新下載，並核對<a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.9">版本頁上的 SHA-256 校驗碼</a>。</span><span lang="en">The DMG and PKG both carry a Developer ID signature. If macOS reports a damaged or unverifiable file, download a fresh copy and check the <a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.9">SHA-256 checksum on the release page</a>.</span></p>
       </aside>
     </div>
   </section>
@@ -723,7 +723,14 @@ Resets in about 3d 8h</pre>
           <summary><span lang="zh-Hant">移除小工具和本機紀錄</span><span lang="en">Remove the widget and its local history</span></summary>
           <p><span lang="zh-Hant">先在「設定」關閉「開機自動啟動」，再用滑鼠右鍵點桌面卡片，結束小工具。</span><span lang="en">In Settings, turn off Launch at login. Then right-click a desktop card and quit the widget.</span></p>
           <p><span lang="zh-Hant">如果使用 <strong>DMG 或 PKG</strong> 安裝，請從「應用程式」移除 AgentUsageWidget。如果<strong>從原始碼安裝</strong>，請到安裝目錄的 <code>build</code> 資料夾移除 <code>AgentUsageWidget.app</code>。預設安裝目錄是 <code>~/.agent-usage-widget</code>。如果安裝時指定了 <code>AGENT_USAGE_WIDGET_DIR</code>，請使用當時指定的位置。</span><span lang="en">If you used the <strong>DMG or PKG</strong>, remove AgentUsageWidget from Applications. If you <strong>installed from source</strong>, remove <code>AgentUsageWidget.app</code> from the <code>build</code> folder in your installation directory. The default is <code>~/.agent-usage-widget</code>. If you set <code>AGENT_USAGE_WIDGET_DIR</code> when installing, use that location.</span></p>
-          <p><span lang="zh-Hant">只移除 App 會保留額度歷史。若要一併清除，請移除小工具專用的資料夾（預設為 <code>~/.agent-usage-widget</code>）。若也裝了 Skill，請在 <code>~/.claude/skills</code>、<code>~/.codex/skills</code> 或 <code>~/.gemini/config/skills</code> 中，刪除名為 <code>agent-usage-widget</code> 的資料夾。</span><span lang="en">Removing just the app keeps your quota history. To clear it too, remove the widget’s dedicated data folder (normally <code>~/.agent-usage-widget</code>). If you installed the Skill, remove its <code>agent-usage-widget</code> folder wherever it appears under <code>~/.claude/skills</code>, <code>~/.codex/skills</code> or <code>~/.gemini/config/skills</code>.</span></p>
+          <p><span lang="zh-Hant">只移除 App 會保留額度歷史。若要一併清除，請移除小工具專用的資料夾（預設為 <code>~/.agent-usage-widget</code>）。如果這個資料夾還放了其他檔案，請保留資料夾，從裡面的 <code>.cache</code> 移除下列檔案。若也裝了 Skill，請在 <code>~/.claude/skills</code>、<code>~/.codex/skills</code> 或 <code>~/.gemini/config/skills</code> 中，刪除名為 <code>agent-usage-widget</code> 的資料夾。</span><span lang="en">Removing just the app keeps your quota history. To clear it too, remove the widget’s dedicated data folder (normally <code>~/.agent-usage-widget</code>). If you share the folder with other files, keep the folder and remove the files listed below from its <code>.cache</code> directory. If you installed the Skill, remove its <code>agent-usage-widget</code> folder wherever it appears under <code>~/.claude/skills</code>, <code>~/.codex/skills</code> or <code>~/.gemini/config/skills</code>.</span></p>
+          <ul>
+            <li><code>claude-usage-percentages.json</code></li>
+            <li><code>codex-usage-percentages.json</code></li>
+            <li><code>antigravity-usage-percentages.json</code></li>
+            <li><code>quota-history.json</code></li>
+            <li><code>quota-history.lock</code></li>
+          </ul>
         </details>
       </div>
     </div>
