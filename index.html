@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <title data-en="Agent Usage Widget | Codex, Claude and Antigravity quota on Mac">Agent Usage Widget｜在 Mac 查看 Codex、Claude 和 Antigravity 的剩餘額度</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="在 Mac 桌面查看 Codex、Claude 和 Google Antigravity 的剩餘額度。額度每 60 秒更新一次。三張卡片可以跨螢幕擺放，也能一起收成一顆可拖曳的泡泡。">
+<meta name="description" content="在 Mac 桌面查看 Codex、Claude 和 Google Antigravity 的剩餘額度。額度每 60 秒更新一次。三張卡片可跨螢幕擺放，在設定中可收合卡片或切換每週與 5 小時額度。">
 <meta property="og:title" content="Agent Usage Widget｜在 Mac 桌面看 AI 剩餘額度">
 <meta property="og:description" content="把 Codex、Claude 和 Google Antigravity 的卡片放在順手的位置，也可以分到不同螢幕。看圓環就知道還剩多少額度，點開卡片可查重置時間。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=6129c00aa432">
+<meta property="og:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=5e953dc94110">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Agent Usage Widget 的三張桌面卡片，顯示 Codex、Claude 和 Antigravity 的剩餘百分比">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Agent Usage Widget｜在 Mac 桌面看 AI 剩餘額度">
 <meta name="twitter:description" content="把 Codex、Claude 和 Google Antigravity 的卡片放在順手的位置，也可以分到不同螢幕。看圓環就知道還剩多少額度，點開卡片可查重置時間。">
-<meta name="twitter:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=6129c00aa432">
+<meta name="twitter:image" content="https://estellacoding.github.io/agent-usage-widget-releases/assets/og.png?v=5e953dc94110">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
 <script>
@@ -248,6 +248,7 @@
   .placement-screen {
     position: relative;
     aspect-ratio: 16 / 10;
+    min-height: 158px;
     border: 3px solid var(--line-strong);
     border-radius: 0.7rem;
     background: linear-gradient(135deg, var(--surface-blue), var(--bg-soft));
@@ -257,65 +258,33 @@
     position: absolute;
     width: 29%;
     aspect-ratio: 1;
-    background: url("assets/quota-cards-zh.png?v=0.5.3") left center / auto 100% no-repeat;
+    background: url("assets/quota-cards-zh.png?v=0.5.4") left center / auto 100% no-repeat;
   }
-  [data-lang="en"] .placement-card { background-image: url("assets/quota-cards-en.png?v=0.5.3"); }
+  [data-lang="en"] .placement-card { background-image: url("assets/quota-cards-en.png?v=0.5.4"); }
   .placement-card--codex { top: 6%; left: 4%; }
   .placement-card--claude { right: 4%; bottom: 6%; background-position-x: center; }
   .placement-card--antigravity { top: 20%; right: 10%; background-position-x: right; }
   .placement-card--codex { border: 0; padding: 0; cursor: pointer; border-radius: 12%; }
   .placement-card--codex[aria-pressed="true"] {
-    background: url("assets/quota-controls-zh.png?v=0.5.3") center 13% / 94.44% auto no-repeat;
+    background: url("assets/quota-controls-zh.png?v=0.5.4") center 20% / 94.44% auto no-repeat;
   }
-  [data-lang="en"] .placement-card--codex[aria-pressed="true"] { background-image: url("assets/quota-controls-en.png?v=0.5.3"); }
-  .bubble-reading:not([hidden]) {
-    pointer-events: none;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    display: grid;
-    place-items: center;
-    width: 47%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--bubble-center);
-    font: 700 8.5px/1 -apple-system, sans-serif;
+  [data-lang="en"] .placement-card--codex[aria-pressed="true"] { background-image: url("assets/quota-controls-en.png?v=0.5.4"); }
+  .placement-example[data-layout="default"] .placement-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 4px;
   }
-  .placement-bubble {
-    position: absolute;
-    left: 2px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 44px;
-    height: 44px;
-    border: 0;
-    border-radius: 50%;
-    padding: 0;
-    background: transparent;
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
-    z-index: 1;
+  .placement-example[data-layout="default"] .placement-card {
+    position: static;
+    width: max(44px, 16%);
+    flex: none;
   }
-  .placement-bubble:active { cursor: grabbing; }
-  .placement-bubble img { width: 100%; height: auto; pointer-events: none; }
-  .placement-destination {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    border: 0;
-    border-radius: inherit;
-    background: transparent;
-    cursor: crosshair;
-  }
-  .placement-example:not([data-folded]) .when-folded,
-  .placement-example[data-folded] .when-open,
-  .placement-example[data-folded] .placement-card { display: none; }
-  [data-demo-toggle][aria-expanded="true"] .when-folded,
-  [data-demo-toggle][aria-expanded="false"] .when-open { display: none; }
+  .placement-example[data-layout="custom"] .default-layout,
+  .placement-example[data-layout="default"] .custom-layout,
+  .placement-example[data-layout="custom"] + button .default-layout,
+  .placement-example[data-layout="default"] + button .custom-layout { display: none; }
   .bubble-example { display: grid; justify-items: center; gap: 1rem; margin: 0; }
   .bubble-example [hidden] { display: none; }
   .bubble-icon { position: relative; width: 88px; height: 88px; padding: 0; border: 0; border-radius: 24%; background: transparent; cursor: pointer; }
@@ -502,7 +471,7 @@
           <span lang="en">See your remaining quota on your Mac desktop. Move each card independently.<br>Works with Codex, Claude and <span class="service-name">Google Antigravity</span>.</span>
         </p>
         <div class="actions">
-          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.3/AgentUsageWidget-0.5.3-arm64.dmg">
+          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.4/AgentUsageWidget-0.5.4-arm64.dmg">
             <span lang="zh-Hant">免費下載 Mac 版</span><span lang="en">Download free for Mac</span>
           </a>
           <a href="#install"><span lang="zh-Hant">查看安裝方式</span><span lang="en">Installation options</span></a>
@@ -516,14 +485,14 @@
 
       <figure class="hero-shot">
         <div class="shot-stage">
-          <img lang="zh-Hant" src="assets/quota-cards-zh.png?v=0.5.3" width="880" height="288" alt="每週剩餘額度依序為 Codex 76%、Claude 71%、Antigravity 86%">
-          <img lang="en" src="assets/quota-cards-en.png?v=0.5.3" width="880" height="288" alt="Weekly quota remaining: Codex 76%, Claude 71% and Antigravity 86%.">
+          <img lang="zh-Hant" src="assets/quota-cards-zh.png?v=0.5.4" width="864" height="288" alt="每週剩餘額度依序為 Codex 76%、Claude 71%、Antigravity 86%">
+          <img lang="en" src="assets/quota-cards-en.png?v=0.5.4" width="864" height="288" alt="Weekly quota remaining: Codex 76%, Claude 71% and Antigravity 86%.">
         </div>
         <figcaption class="shot-caption">
           <span class="quota-warning" lang="zh-Hant"><span>剩餘額度低於 20% 時，</span><wbr><span>圓環出現警示色</span></span>
           <span class="quota-warning" lang="en">The ring switches to a warning color below 20%</span>
-          <span lang="zh-Hant">範例中的 Codex 本週剩餘 76%。</span>
-          <span lang="en">Here, Codex has 76% of its weekly quota left.</span>
+          <span lang="zh-Hant">三張卡片也能橫放。圖中的 Codex 本週剩餘 76%。</span>
+          <span lang="en">The cards can also sit side by side. Here, Codex has 76% of its weekly quota left.</span>
         </figcaption>
       </figure>
     </div>
@@ -539,37 +508,29 @@
         <article class="feature">
           <div class="feature-copy">
             <h3><span lang="zh-Hant">每張卡片可分開放置，也能收合成小泡泡，需要時再展開</span><span lang="en">Place each card separately, or collapse them into a bubble until you need them</span></h3>
-            <p><span lang="zh-Hant">第一次開啟時，三張卡片會並排在主螢幕左上角。按住卡片，就能把它拖到桌面另一處或另一台螢幕。點一下任一卡片，圓環會換成操作按鈕。選「收合」，三張卡片就會一起收成一顆圓形泡泡。</span><span lang="en">The cards start at the top left of your main display. Drag each one to any spot, even on another monitor. Click any ring to reveal its controls. Choose Fold to turn all three cards into one round bubble.</span></p>
-            <p><span lang="zh-Hant">第一次收合時，螢幕左側會出現官網的三色圖示。按住泡泡就能拖到桌面另一處或另一台螢幕，下次收合或重開都會記住位置。</span><span lang="en">The first time you fold the cards, the site’s three-color gauge appears on the left. Drag the bubble anywhere on your desktop or to another monitor. It remembers its spot the next time you fold the cards or reopen the widget.</span></p>
-            <p><span lang="zh-Hant">用鍵盤或 VoiceOver 操作時，可以在「設定」的「桌面卡片位置」替卡片或泡泡選擇螢幕與位置，也能收合或展開三張卡片。只剩泡泡時，從 Spotlight 再次打開小工具就能回到設定。</span><span lang="en">With a keyboard or VoiceOver, use Desktop card positions in Settings to position a card or the bubble, or to fold and expand the cards. To get back to Settings while folded, reopen the widget from Spotlight.</span></p>
+            <p><span lang="zh-Hant">Codex、Claude 和 Antigravity 預設從主螢幕左上角往下排列。按住任一卡片就能拖曳，也能移到外接螢幕。想排回原位，點開卡片選「回復預設」，三張卡片就會回到左上角，顯示每週額度。</span><span lang="en">Codex, Claude and Antigravity start in a column at the top left of your main display. Drag any card to a new spot or another monitor. Open a card and choose Reset to bring all three back to the top left with weekly quota selected.</span></p>
+            <p><span lang="zh-Hant">「設定」裡的「桌面卡片外觀」可以收合或展開三張卡片、調整各卡片的位置，以及選擇額度週期。點開卡片選「收合」，桌面就只留下一顆可拖曳的小泡泡。點它或到設定選「展開卡片」，三張卡片就會回到上次的位置。</span><span lang="en">Open Desktop card appearance in Settings to collapse or expand the cards, position each one or choose a quota period. Choose Fold on a card to leave a single draggable bubble on the desktop. Click it or choose Expand cards in Settings to restore all three saved positions.</span></p>
             <p><span lang="zh-Hant">切回編輯器時，卡片會留在視窗後面。Dock 和選單列都不會多一個圖示。</span><span lang="en">When you return to your editor, the cards stay behind its window. They take up no space in the Dock or menu bar.</span></p>
           </div>
           <div class="placement-demo">
-            <div class="placement-example" id="desktop-example">
+            <div class="placement-example" id="desktop-example" data-layout="custom">
               <figure>
                 <div class="placement-screen">
                   <button type="button" class="placement-card placement-card--codex" aria-label="預覽 Codex 卡片操作" aria-pressed="false"></button>
                   <span class="placement-card placement-card--claude" aria-hidden="true"></span>
-                  <button class="placement-destination when-folded" type="button"></button>
-                  <button class="placement-bubble when-folded" type="button" aria-controls="desktop-example" aria-expanded="false" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown">
-                    <img lang="zh-Hant" src="assets/quota-bubble.png?v=0.5.3" draggable="false" width="120" height="120" alt="展開三張範例卡片">
-                    <img lang="en" src="assets/quota-bubble.png?v=0.5.3" draggable="false" width="120" height="120" alt="Expand the three sample cards">
-                    <span class="bubble-reading" aria-hidden="true" hidden></span>
-                  </button>
                 </div>
-                <figcaption class="shot-caption"><span class="when-open"><span lang="zh-Hant">點左上角的 Codex 可預覽卡片操作，右下角是 Claude</span><span lang="en">Click Codex at the top left to preview its controls. Claude is at the bottom right.</span></span><span class="when-folded"><span lang="zh-Hant">按住泡泡拖曳，點一下展開</span><span lang="en">Drag the bubble to move it. Click to expand.</span></span></figcaption>
+                <figcaption class="shot-caption"><span class="custom-layout"><span lang="zh-Hant">主螢幕上的 Codex 與 Claude。點 Codex 可預覽操作。</span><span lang="en">Codex and Claude on the main display. Click Codex to preview its controls.</span></span><span class="default-layout"><span lang="zh-Hant">三張卡片已排回主螢幕左上角</span><span lang="en">All three cards in their default positions on the main display</span></span></figcaption>
               </figure>
               <figure>
                 <div class="placement-screen">
                   <span class="placement-card placement-card--antigravity" aria-hidden="true"></span>
-                  <button class="placement-destination when-folded" type="button"></button>
                 </div>
-                <figcaption class="shot-caption"><span class="when-open"><span lang="zh-Hant">Antigravity 放在外接螢幕</span><span lang="en">External display with Antigravity</span></span><span class="when-folded"><span lang="zh-Hant">在示範裡，也可點兩台螢幕的空白處擺放泡泡</span><span lang="en">In this demo, you can also click an empty spot on either display.</span></span></figcaption>
+                <figcaption class="shot-caption"><span class="custom-layout"><span lang="zh-Hant">外接螢幕上的 Antigravity</span><span lang="en">Antigravity on the external display</span></span><span class="default-layout"><span lang="zh-Hant">Antigravity 已移回主螢幕</span><span lang="en">Antigravity has returned to the main display</span></span></figcaption>
               </figure>
             </div>
-            <button class="button" type="button" data-demo-toggle aria-controls="desktop-example" aria-expanded="true" hidden>
-              <span class="when-open"><span lang="zh-Hant">試著收合卡片</span><span lang="en">Try folding the cards</span></span>
-              <span class="when-folded"><span lang="zh-Hant">展開卡片</span><span lang="en">Expand the cards</span></span>
+            <button class="button" type="button" data-demo-toggle aria-controls="desktop-example" hidden>
+              <span class="custom-layout"><span lang="zh-Hant">回復預設樣式</span><span lang="en">Restore default layout</span></span>
+              <span class="default-layout"><span lang="zh-Hant">再看自訂排列</span><span lang="en">Show custom layout</span></span>
             </button>
           </div>
         </article>
@@ -582,7 +543,7 @@
           </div>
           <figure class="bubble-example">
             <button class="bubble-icon" type="button" aria-controls="bubble-sample-cards" aria-expanded="false" aria-label="展開範例卡片">
-              <img src="assets/quota-bubble.png?v=0.5.3" width="120" height="120" alt="">
+              <img src="assets/quota-bubble.png?v=0.5.4" width="120" height="120" alt="">
               <span class="bubble-value" hidden aria-hidden="true"></span>
             </button>
             <div class="bubble-keys" role="group" aria-label="選擇服務，預覽每週餘額">
@@ -591,8 +552,8 @@
               <button type="button" aria-pressed="false" data-provider="antigravity" data-quota="86%" style="--swatch:var(--icon-antigravity)">Antigravity</button>
             </div>
             <div class="bubble-cards" id="bubble-sample-cards" hidden>
-              <img lang="zh-Hant" src="assets/quota-cards-zh.png?v=0.5.3" width="864" height="288" alt="每週可用額度範例，Codex 76%、Claude 71%、Antigravity 86%">
-              <img lang="en" src="assets/quota-cards-en.png?v=0.5.3" width="864" height="288" alt="Sample weekly quota remaining: Codex 76%, Claude 71%, Antigravity 86%">
+              <img lang="zh-Hant" src="assets/quota-cards-zh.png?v=0.5.4" width="864" height="288" alt="每週可用額度範例，Codex 76%、Claude 71%、Antigravity 86%">
+              <img lang="en" src="assets/quota-cards-en.png?v=0.5.4" width="864" height="288" alt="Sample weekly quota remaining: Codex 76%, Claude 71%, Antigravity 86%">
               <button class="button" type="button" data-bubble-collapse><span lang="zh-Hant">收合範例卡片</span><span lang="en">Collapse sample cards</span></button>
             </div>
             <figcaption class="shot-caption"><span lang="zh-Hant">範例數值。也可以點選服務名稱查看。</span><span lang="en">Sample readings. You can also select a service by name.</span></figcaption>
@@ -602,8 +563,8 @@
         <article class="feature feature--flip">
           <div class="feature-copy">
             <h3><span lang="zh-Hant">5 小時與每週額度分開查看</span><span lang="en">View five-hour and weekly quotas separately</span></h3>
-            <p><span lang="zh-Hant">三張圓環預設顯示每週餘額。點任一卡片，選「5 小時」就能一起切換，重開後也會記住選擇。想查重置時間，點開卡片後選「額度明細」。Antigravity 依模型群組列出額度，每組先顯示 5 小時，再顯示每週。</span><span lang="en">All three rings start on weekly quota. Click any card and select 5 hours to switch them together. Your choice carries over after relaunch. To check reset times, open the card and choose Quota details. Antigravity lists the five-hour limit above the weekly limit for each model group.</span></p>
-            <p><span lang="zh-Hant">額度每 60 秒更新一次，收合時也會更新。點開任一卡片後選「重新整理」，或在泡泡上按右鍵選「立即刷新」，就能立即更新三個服務的額度。從卡片重新整理時，成功後會回到圓環，失敗可直接按「重試」。</span><span lang="en">Quota updates every 60 seconds, even while the cards are folded. To update all three services now, open any card and choose Refresh, or right-click the bubble and choose “Refresh now”. When you refresh from a card, its ring returns when the update finishes. If it fails, choose Retry.</span></p>
+            <p><span lang="zh-Hant">三張圓環預設顯示每週餘額。圓環右下角標示目前的週期。點任一卡片選「顯示5H」或「顯示每週」，三張圓環會一起切換，重開後也會記住選擇。想查重置時間，點開卡片後選「額度明細」。Antigravity 依模型群組列出額度，每組先顯示 5 小時，再顯示每週。</span><span lang="en">All three rings start on weekly quota. The caption below each ring shows its period. Open any card and select 5 hours or Weekly to switch all three together. Your choice carries over after relaunch. To check reset times, open the card and choose Details. Antigravity lists the five-hour limit above the weekly limit for each model group.</span></p>
+            <p><span lang="zh-Hant">額度每 60 秒更新一次，收合時也會更新。點開任一卡片後選「重新整理」，或在卡片上按右鍵選「立即刷新」，就能立即更新三個服務的額度。從卡片重新整理時，成功後會回到圓環，失敗可直接按「重試」。</span><span lang="en">Quota updates every 60 seconds, even while the cards are collapsed. To update all three services now, open any card and choose Refresh, or right-click a card and choose “Refresh now”. When you refresh from a card, its ring returns when the update finishes. If it fails, choose Retry.</span></p>
             <p><span lang="zh-Hant">想安排這週的工作，可以打開「配速」。選擇 Codex、Claude 或 Antigravity，就能查看本週的使用進度。Antigravity 還能切換模型群組，各組會從首次取得官方讀值起累積紀錄。</span><span lang="en">Open Pacing to plan the rest of your week. Choose Codex, Claude or Antigravity to see weekly progress. For Antigravity, select a model group. Its history starts with the first official reading.</span></p>
           </div>
           <div class="feature-art">
@@ -619,8 +580,8 @@
             <p><span lang="zh-Hant">在 Claude Code 的紀錄裡，還能比較主線對話和平行子任務各占多少活動量，也能看到哪些工具回傳的文字最多。圖中的讀檔工具 <code>Read</code> 排名第一，占所有工具回傳字元數的 46%。</span><span lang="en">For Claude Code, you can also compare activity in the main conversation and its parallel subagents, and see which tools returned the most text. In the example, <code>Read</code> ranks first with 46% of all characters returned by tools.</span></p>
           </div>
           <div class="feature-art activity-shot" tabindex="0" role="region" aria-labelledby="activity-title">
-            <img lang="zh-Hant" src="assets/activity-zh.png?v=0.5.3" width="1440" height="3340" alt="範例中，sample-app 占 Claude Code 活動的 42%、Codex 活動的 51%。Claude Code 的主線對話占 55%，平行子任務占 45%。">
-            <img lang="en" src="assets/activity-en.png?v=0.5.3" width="1440" height="3340" alt="In the example, sample-app accounts for 42% of Claude Code activity and 51% of Codex activity. Claude Code activity is split 55% in the main conversation and 45% in parallel subagents.">
+            <img lang="zh-Hant" src="assets/activity-zh.png?v=0.5.4" width="1440" height="3340" alt="範例中，sample-app 占 Claude Code 活動的 42%、Codex 活動的 51%。Claude Code 的主線對話占 55%，平行子任務占 45%。">
+            <img lang="en" src="assets/activity-en.png?v=0.5.4" width="1440" height="3340" alt="In the example, sample-app accounts for 42% of Claude Code activity and 51% of Codex activity. Claude Code activity is split 55% in the main conversation and 45% in parallel subagents.">
           </div>
         </article>
 
@@ -692,24 +653,24 @@ Resets in about 3d 8h</pre>
       <div class="install-grid">
         <article class="installer installer--primary">
           <div class="stack stack--tight">
-            <span class="installer-meta">DMG · 0.5.3</span>
+            <span class="installer-meta">DMG · 0.5.4</span>
             <h3><span lang="zh-Hant">手動安裝</span><span lang="en">Drag to Applications</span></h3>
             <p><span lang="zh-Hant">將 App 拖到「應用程式」並開啟。之後可以在「設定」開啟「開機自動啟動」，或加入對話用的額度查詢指令。</span><span lang="en">Drag the app to Applications and open it. You can turn on Launch at login or add the chat command later in Settings.</span></p>
           </div>
-          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.3/AgentUsageWidget-0.5.3-arm64.dmg"><span lang="zh-Hant">下載 DMG</span><span lang="en">Download DMG</span></a>
+          <a class="button button--primary" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.4/AgentUsageWidget-0.5.4-arm64.dmg"><span lang="zh-Hant">下載 DMG</span><span lang="en">Download DMG</span></a>
         </article>
         <article class="installer">
           <div class="stack stack--tight">
-            <span class="installer-meta">PKG · 0.5.3</span>
+            <span class="installer-meta">PKG · 0.5.4</span>
             <h3><span lang="zh-Hant">安裝時一併設定自動啟動</span><span lang="en">Set up launch at login</span></h3>
             <p><span lang="zh-Hant">安裝程式會讓小工具在登入 Mac 時啟動，並替已安裝的 Claude Code 或 Codex 加入額度查詢指令。</span><span lang="en">The installer starts the widget at login and adds the quota command to Claude Code or Codex if they’re installed.</span></p>
           </div>
-          <a class="button" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.3/AgentUsageWidget-0.5.3-arm64.pkg"><span lang="zh-Hant">下載 PKG</span><span lang="en">Download PKG</span></a>
+          <a class="button" href="https://github.com/estellacoding/agent-usage-widget-releases/releases/download/v0.5.4/AgentUsageWidget-0.5.4-arm64.pkg"><span lang="zh-Hant">下載 PKG</span><span lang="en">Download PKG</span></a>
         </article>
       </div>
       <aside class="gatekeeper">
         <h3><span lang="zh-Hant">兩種安裝檔都已通過 Apple 公證</span><span lang="en">Both installers are signed and notarized</span></h3>
-        <p><span lang="zh-Hant">DMG 與 PKG 都有 Developer ID 簽章。若 macOS 顯示檔案損毀或無法驗證，請重新下載，並核對<a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.3">版本頁上的 SHA-256 校驗碼</a>。</span><span lang="en">The DMG and PKG both carry a Developer ID signature. If macOS reports a damaged or unverifiable file, download a fresh copy and check the <a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.3">SHA-256 checksum on the release page</a>.</span></p>
+        <p><span lang="zh-Hant">DMG 與 PKG 都有 Developer ID 簽章。若 macOS 顯示檔案損毀或無法驗證，請重新下載，並核對<a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.4">版本頁上的 SHA-256 校驗碼</a>。</span><span lang="en">The DMG and PKG both carry a Developer ID signature. If macOS reports a damaged or unverifiable file, download a fresh copy and check the <a href="https://github.com/estellacoding/agent-usage-widget-releases/releases/tag/v0.5.4">SHA-256 checksum on the release page</a>.</span></p>
       </aside>
     </div>
   </section>
@@ -722,7 +683,7 @@ Resets in about 3d 8h</pre>
       <div class="faq">
         <details>
           <summary><span lang="zh-Hant">拔除外接螢幕後，卡片會移到哪裡？</span><span lang="en">Where do my cards go when I unplug a display?</span></summary>
-          <p><span lang="zh-Hant">原本在外接螢幕上的卡片會暫時回到主螢幕，優先找空位。接回同一台螢幕時，卡片會回到原位。如果你在這段時間移動了某張卡片，那張卡片就會留在新位置。若是收合狀態，泡泡會暫時移到主螢幕。接回後會回到原位，期間重新擺放則會記住新位置。</span><span lang="en">Cards from the disconnected display move to the main display, using free space where available. Reconnect the same display and they return to their previous spots. If you move a card in the meantime, it stays where you put it. If the cards are folded, the bubble stays on the main display until you reconnect. Moving it again saves a new position.</span></p>
+          <p><span lang="zh-Hant">原本在外接螢幕上的卡片會暫時回到主螢幕，優先找空位。接回同一台螢幕時，卡片會回到原位。如果你在這段時間移動了某張卡片，那張卡片就會留在新位置。</span><span lang="en">Cards from the disconnected display move to the main display, using free space where available. Reconnect the same display and they return to their previous spots. If you move a card in the meantime, it stays where you put it.</span></p>
         </details>
         <details>
           <summary><span lang="zh-Hant">卡片顯示「快取」或「過期」</span><span lang="en">A card shows a cached or stale reading</span></summary>
@@ -782,138 +743,21 @@ Resets in about 3d 8h</pre>
     var themeButton = document.querySelector("[data-toggle-theme]");
     var desktopExample = document.getElementById("desktop-example");
     var demoToggle = document.querySelector("[data-demo-toggle]");
-    var demoBubble = desktopExample.querySelector(".placement-bubble");
     var demoCard = desktopExample.querySelector(".placement-card--codex");
-    var reading = demoBubble.querySelector(".bubble-reading");
-    var screens = Array.from(desktopExample.querySelectorAll(".placement-screen"));
-    var bubbleSpot = { screen: screens[0], x: 0, y: 0.5 };
-    var drag = null;
-    var suppressClick = false;
+    var antigravityCard = desktopExample.querySelector(".placement-card--antigravity");
+    var screens = desktopExample.querySelectorAll(".placement-screen");
     demoToggle.hidden = false;
-    function clamp(value, max) { return Math.max(0, Math.min(value, max)); }
-    function placeBubble(screen, x, y) {
-      bubbleSpot = { screen: screen, x: clamp(x, 1), y: clamp(y, 1) };
-      if (demoBubble.parentElement !== screen) screen.appendChild(demoBubble);
-      var left = bubbleSpot.x * 100 + "%", top = bubbleSpot.y * 100 + "%";
-      demoBubble.style.left = left;
-      demoBubble.style.top = top;
-      demoBubble.style.transform = "translate(-" + left + ", -" + top + ")";
-    }
-    function placeAt(screen, left, top) {
-      var box = screen.getBoundingClientRect();
-      placeBubble(screen, (left - box.left - screen.clientLeft) / Math.max(1, screen.clientWidth - demoBubble.offsetWidth),
-                          (top - box.top - screen.clientTop) / Math.max(1, screen.clientHeight - demoBubble.offsetHeight));
-    }
-    screens.forEach(function (screen) {
-      screen.querySelector(".placement-destination").addEventListener("click", function (event) {
-        if (event.detail === 0) {
-          placeBubble(screen, 0.5, 0.5);
-          demoBubble.focus();
-        } else {
-          placeAt(screen, event.clientX - demoBubble.offsetWidth / 2, event.clientY - demoBubble.offsetHeight / 2);
-        }
-      });
+    demoToggle.addEventListener("click", function () {
+      var restore = desktopExample.dataset.layout === "custom";
+      desktopExample.dataset.layout = restore ? "default" : "custom";
+      screens[restore ? 0 : 1].appendChild(antigravityCard);
+      demoCard.setAttribute("aria-pressed", "false");
     });
     demoCard.addEventListener("click", function () {
       demoCard.setAttribute("aria-pressed", String(demoCard.getAttribute("aria-pressed") !== "true"));
     });
     demoCard.addEventListener("pointerleave", function () { demoCard.setAttribute("aria-pressed", "false"); });
     demoCard.addEventListener("blur", function () { demoCard.setAttribute("aria-pressed", "false"); });
-    function showFoldedExample(folded) {
-      reading.hidden = true;
-      demoCard.setAttribute("aria-pressed", "false");
-      if (drag) cancelDrag();
-      desktopExample.toggleAttribute("data-folded", folded);
-      demoToggle.setAttribute("aria-expanded", String(!folded));
-      if (folded) placeBubble(bubbleSpot.screen, bubbleSpot.x, bubbleSpot.y);
-    }
-    demoToggle.addEventListener("click", function () {
-      showFoldedExample(!desktopExample.hasAttribute("data-folded"));
-    });
-    demoBubble.addEventListener("click", function (event) {
-      if (suppressClick && event.detail !== 0) { suppressClick = false; return; }
-      showFoldedExample(false);
-      demoToggle.focus();
-    });
-    demoBubble.addEventListener("pointerdown", function (event) {
-      if (!event.isPrimary || event.button !== 0) return;
-      reading.hidden = true;
-      var rect = demoBubble.getBoundingClientRect();
-      drag = { id: event.pointerId, startX: event.clientX, startY: event.clientY,
-        grabX: event.clientX - rect.left, grabY: event.clientY - rect.top, moved: false };
-      suppressClick = false;
-      demoBubble.setPointerCapture(event.pointerId);
-    });
-    // Match the three round-capped strokes of the cropped favicon, frontmost stroke first.
-    var arcs = [[0, "86%", "var(--icon-antigravity)"], [90, "71%", "var(--icon-claude)"], [180, "76%", "var(--icon-codex)"]];
-    function showWeeklyAt(event) {
-      var box = demoBubble.getBoundingClientRect();
-      var scale = 56 * 60 / 58;
-      var x = ((event.clientX - box.left) / box.width - 0.5) * scale;
-      var y = (0.5 - (event.clientY - box.top) / box.height) * scale;
-      var angle = Math.atan2(y, x) * 180 / Math.PI;
-      var arc = arcs.find(function (item) {
-        var offset = (angle - item[0] + 540) % 360 - 180;
-        var nearest = (item[0] + Math.max(-45, Math.min(45, offset))) * Math.PI / 180;
-        return Math.hypot(x - 18 * Math.cos(nearest), y - 18 * Math.sin(nearest)) <= 4;
-      });
-      reading.hidden = !arc;
-      if (arc) { reading.textContent = arc[1]; reading.style.color = arc[2]; }
-    }
-    demoBubble.addEventListener("pointerleave", function () { reading.hidden = true; });
-    demoBubble.addEventListener("pointermove", function (event) {
-      if (!drag) { if (event.pointerType !== "touch") showWeeklyAt(event); return; }
-      if (event.pointerId !== drag.id) return;
-      if (!drag.moved && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 4) return;
-      drag.moved = true;
-      var area = desktopExample.getBoundingClientRect();
-      var screen = bubbleSpot.screen, box = screen.getBoundingClientRect();
-      var x = clamp(event.clientX - drag.grabX - area.left, area.width - demoBubble.offsetWidth);
-      var y = clamp(event.clientY - drag.grabY - area.top, area.height - demoBubble.offsetHeight);
-      demoBubble.style.left = (area.left + x - box.left - screen.clientLeft) + "px";
-      demoBubble.style.top = (area.top + y - box.top - screen.clientTop) + "px";
-      demoBubble.style.transform = "none";
-    });
-    demoBubble.addEventListener("pointerup", function (event) {
-      if (!drag || event.pointerId !== drag.id) return;
-      var drop = drag;
-      drag = null;
-      if (!drop.moved && Math.hypot(event.clientX - drop.startX, event.clientY - drop.startY) < 4) return;
-      suppressClick = true;
-      function distance(screen) {
-        var rect = screen.getBoundingClientRect();
-        return Math.hypot(Math.max(rect.left - event.clientX, 0, event.clientX - rect.right),
-                          Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom));
-      }
-      var screen = screens.reduce(function (best, next) { return distance(next) < distance(best) ? next : best; });
-      placeAt(screen, event.clientX - drop.grabX, event.clientY - drop.grabY);
-    });
-    function cancelDrag() {
-      if (!drag) return;
-      suppressClick = drag.moved;
-      drag = null;
-      placeBubble(bubbleSpot.screen, bubbleSpot.x, bubbleSpot.y);
-    }
-    demoBubble.addEventListener("pointercancel", cancelDrag);
-    demoBubble.addEventListener("lostpointercapture", cancelDrag);
-    demoBubble.addEventListener("keydown", function (event) {
-      var direction = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
-      if (!direction) return;
-      event.preventDefault();
-      var screen = bubbleSpot.screen;
-      var x = bubbleSpot.x + direction[0] / 8, y = bubbleSpot.y + direction[1] / 8;
-      if (x < 0 || x > 1 || y < 0 || y > 1) {
-        var other = screens.find(function (item) { return item !== screen; });
-        var here = screen.getBoundingClientRect(), there = other.getBoundingClientRect();
-        if ((there.left - here.left) * direction[0] + (there.top - here.top) * direction[1] > 1) {
-          screen = other;
-          if (direction[0]) x = direction[0] > 0 ? 0 : 1;
-          if (direction[1]) y = direction[1] > 0 ? 0 : 1;
-        }
-      }
-      placeBubble(screen, x, y);
-      demoBubble.focus();
-    });
 
     var sampleBubble = document.querySelector(".bubble-icon");
     var sampleValue = sampleBubble.querySelector(".bubble-value");
@@ -931,8 +775,8 @@ Resets in about 3d 8h</pre>
     }
     function arcAt(event) {
       var rect = sampleBubble.getBoundingClientRect();
-      var x = ((event.clientX - rect.left) / rect.width - 0.5) * (56 * 60 / 58);
-      var y = (0.5 - (event.clientY - rect.top) / rect.height) * (56 * 60 / 58);
+      var x = ((event.clientX - rect.left) / rect.width - 0.5) * 64;
+      var y = (0.5 - (event.clientY - rect.top) / rect.height) * 64;
       var angle = Math.atan2(y, x) * 180 / Math.PI;
       var bearings = [180, 90, 0];
       for (var i = bearings.length - 1; i >= 0; i--) {
@@ -973,12 +817,6 @@ Resets in about 3d 8h</pre>
       });
       themeButton.setAttribute("aria-label", lang === "zh" ? "深色外觀" : "Dark theme");
       demoCard.setAttribute("aria-label", lang === "zh" ? "預覽 Codex 卡片操作" : "Preview Codex card controls");
-      demoBubble.setAttribute("aria-description", lang === "zh" ? "每週額度範例：Codex 76%、Claude 71%、Antigravity 86%。" : "Sample weekly quota: Codex 76%, Claude 71%, Antigravity 86%.");
-      var destinations = lang === "zh" ? ["在主螢幕擺放泡泡", "在外接螢幕擺放泡泡"]
-                                       : ["Place the bubble on the main display", "Place the bubble on the external display"];
-      screens.forEach(function (screen, index) {
-        screen.querySelector(".placement-destination").setAttribute("aria-label", destinations[index]);
-      });
       languageButtons.forEach(function (button) {
         button.setAttribute("aria-pressed", String(button.dataset.setLang === lang));
       });
